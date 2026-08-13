@@ -14,7 +14,6 @@ export type PageType =
   | 'services' 
   | 'portfolio' 
   | 'whatsapp' 
-  | 'estimator' 
   | 'about' 
   | 'careers' 
   | 'contact';
@@ -92,14 +91,6 @@ export interface WhatsAppTemplate {
   description: string;
 }
 
-export interface EstimatorConfig {
-  sector: string;
-  userCount: number;
-  modulesSelected: string[];
-  whatsappIntegration: boolean;
-  cloudHosting: 'Managed Cloud' | 'On-Premise' | 'Hybrid';
-  slaSupport: 'Standard 8x5' | 'Enterprise 24/7 Dedicated';
-}
 
 export interface ChatMessage {
   id: string;

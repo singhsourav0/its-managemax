@@ -1,6 +1,0 @@
-{
-  "name": "ManageMax Solutions Pvt Ltd - Enterprise Software & SaaS Solutions",
-  "description": "Official corporate portal for ManageMax Solutions Pvt Ltd, providing School ERP (EduPulse), Healthcare OS (CareMatrix), Logistics Hub (LogiTrack), Meta WhatsApp Business API integration, and enterprise software development.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

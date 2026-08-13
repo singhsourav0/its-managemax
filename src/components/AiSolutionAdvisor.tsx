@@ -43,45 +43,50 @@ export const AiSolutionAdvisor: React.FC<AiSolutionAdvisorProps> = ({ onNavigate
     setInputQuery('');
     setLoading(true);
 
-    try {
-      const res = await fetch('/api/ai-advisor', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: currentQuery,
-          sector,
-          userCount: 'Not specified',
-          budget: 'Standard'
-        })
-      });
+    // Static smart fallback responses based on sector
+    await new Promise((r) => setTimeout(r, 800));
 
-      const data = await res.json();
+    const responses: Record<string, { text: string; recommendedProduct: string; estimatedTimeline: string; suggestedModules: string[] }> = {
+      'Education': {
+        text: `Great question about "${currentQuery}"! For schools and educational institutions, our EduPulse School ERP handles everything from RFID attendance and fee management to WhatsApp parent alerts and GPS bus tracking. We can have you live within 3–4 weeks.`,
+        recommendedProduct: 'EduPulse School ERP',
+        estimatedTimeline: '3–4 Weeks',
+        suggestedModules: ['RFID Attendance & WhatsApp Alerts', 'Digital Fee Collection', 'Report Card Generator', 'GPS Bus Tracking']
+      },
+      'Healthcare': {
+        text: `For your query "${currentQuery}" — CareMatrix Health OS is built exactly for this. It covers OPD/IPD queue management, electronic health records, pharmacy billing, and automated WhatsApp appointment reminders. Deployment in 4–6 weeks.`,
+        recommendedProduct: 'CareMatrix Health OS',
+        estimatedTimeline: '4–6 Weeks',
+        suggestedModules: ['OPD Token Queue System', 'Electronic Health Records', 'Pharmacy & Lab Billing', 'WhatsApp Appointment Alerts']
+      },
+      'Retail & Logistics': {
+        text: `Regarding "${currentQuery}" — LogiTrack Retail 360 gives you real-time multi-store inventory, offline POS billing, automated reorder alerts, and WhatsApp delivery tracking for customers. Ready in 3–5 weeks.`,
+        recommendedProduct: 'LogiTrack & Retail 360',
+        estimatedTimeline: '3–5 Weeks',
+        suggestedModules: ['Multi-Store Inventory Sync', 'Offline POS Billing', 'Supplier PO Automation', 'WhatsApp Delivery Tracking']
+      },
+      'General SME': {
+        text: `For "${currentQuery}" — our WorkflowAutomate SME suite and Connect360 WhatsApp API can automate your client communication, invoicing, and daily workflows. We can scope a custom solution in 2–4 weeks.`,
+        recommendedProduct: 'Connect360 + WorkflowAutomate',
+        estimatedTimeline: '2–4 Weeks',
+        suggestedModules: ['WhatsApp Business API', 'Automated Invoicing', 'AI Document OCR', 'Client CRM & Leads']
+      }
+    };
 
-      const aiMsg: ChatMessage = {
-        id: `ai-${Date.now()}`,
-        sender: 'assistant',
-        text: data.response || data.fallbackMessage || 'ManageMax Solutions offers specialized software solutions across Education, Healthcare, and Retail.',
-        recommendedProduct: data.recommendedProduct,
-        estimatedTimeline: data.estimatedTimeline,
-        suggestedModules: data.suggestedModules,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      };
+    const reply = responses[sector] || responses['General SME'];
 
-      setMessages((prev) => [...prev, aiMsg]);
-    } catch (error) {
-      console.error('AI Advisor error:', error);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `ai-${Date.now()}`,
-          sender: 'assistant',
-          text: 'Thank you for your interest in ManageMax Solutions! You can speak directly with our engineering team via the Contact page or test our interactive Project Estimator.',
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        }
-      ]);
-    } finally {
-      setLoading(false);
-    }
+    const aiMsg: ChatMessage = {
+      id: `ai-${Date.now()}`,
+      sender: 'assistant',
+      text: reply.text,
+      recommendedProduct: reply.recommendedProduct,
+      estimatedTimeline: reply.estimatedTimeline,
+      suggestedModules: reply.suggestedModules,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+
+    setMessages((prev) => [...prev, aiMsg]);
+    setLoading(false);
   };
 
   return (
@@ -112,7 +117,7 @@ export const AiSolutionAdvisor: React.FC<AiSolutionAdvisorProps> = ({ onNavigate
                 <h4 className="text-xs font-bold leading-none flex items-center gap-1">
                   ManageMax AI Architect
                 </h4>
-                <span className="text-[10px] text-slate-400">Powered by Gemini AI Engine</span>
+                <span className="text-[10px] text-slate-400">Solutions Advisor</span>
               </div>
             </div>
             <button
