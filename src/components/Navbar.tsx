@@ -7,7 +7,6 @@ import {
   X, 
   MessageSquare, 
   Sparkles, 
-  Calculator, 
   ChevronDown,
   ChevronRight,
   GraduationCap,
@@ -46,18 +45,18 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header id="main-navbar" className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-slate-800 shadow-sm">
+    <header id="main-navbar" className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/80 text-slate-100 shadow-xl">
       {/* Top Institutional Utility Header */}
       <div id="top-announcement-bar" className="bg-slate-900 border-b border-slate-800 px-4 py-1.5 text-xs font-medium text-slate-300">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-4 text-[11px]">
-            <a href="tel:+918040128800" className="flex items-center gap-1.5 hover:text-indigo-300 transition-colors">
+            <a href="tel:+916205208204" className="flex items-center gap-1.5 hover:text-indigo-300 transition-colors">
               <PhoneCall className="w-3 h-3 text-indigo-400" />
-              <span>+91 (80) 4012-8800</span>
+              <span>+91 6205208204</span>
             </a>
             <span className="text-slate-600 hidden sm:inline">•</span>
-            <a href="mailto:sales@managemax.tech" className="hidden sm:flex items-center gap-1.5 hover:text-indigo-300 transition-colors">
-              <span>sales@managemax.tech</span>
+            <a href="mailto:info@managemax.com" className="hidden sm:flex items-center gap-1.5 hover:text-indigo-300 transition-colors">
+              <span>info@managemax.com</span>
             </a>
             <span className="text-slate-600 hidden md:inline">•</span>
             <span className="hidden md:inline text-slate-400 font-normal">ManageMax Solutions Pvt Ltd — Enterprise Management Systems</span>
@@ -90,33 +89,16 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-13 sm:h-14">
           
           {/* Logo */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 h-full py-0.5 -ml-2 sm:-ml-4">
             <button 
               onClick={() => handleNavClick('home')}
-              className="flex items-center gap-2.5 text-left group focus:outline-none cursor-pointer"
+              className="flex items-center gap-2 text-left group focus:outline-none cursor-pointer h-full"
               id="navbar-brand-button"
             >
-              <div className="w-9 h-9 rounded-xl bg-indigo-600 p-0.5 shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform flex items-center justify-center">
-                <div className="w-full h-full bg-indigo-600 rounded-[10px] flex items-center justify-center">
-                  <Building2 className="w-5 h-5 text-white" />
-                </div>
-              </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-lg tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">
-                    ManageMax
-                  </span>
-                  <span className="font-bold text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
-                    Solutions Pvt Ltd
-                  </span>
-                </div>
-                <span className="text-[10px] text-slate-500 block tracking-wide font-medium">
-                  Enterprise Software & SaaS Products
-                </span>
-              </div>
+              <img src="/logo.png" alt="ManageMax Logo" className="h-14 sm:h-16 w-auto object-contain group-hover:scale-105 transition-transform" />
             </button>
           </div>
 
@@ -128,8 +110,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => handleNavClick('home')}
               className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 currentPage === 'home'
-                  ? 'text-indigo-600 bg-indigo-50 border border-indigo-200/80'
-                  : 'text-slate-700 hover:text-indigo-600 hover:bg-slate-100'
+                  ? 'text-indigo-400 bg-indigo-500/15 border border-indigo-500/30'
+                  : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
               }`}
             >
               Home
@@ -145,8 +127,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => handleNavClick('products')}
                 className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                   currentPage === 'products' || activeDropdown === 'products'
-                    ? 'text-indigo-600 bg-indigo-50 border border-indigo-200/80'
-                    : 'text-slate-700 hover:text-indigo-600 hover:bg-slate-100'
+                    ? 'text-indigo-400 bg-indigo-500/15 border border-indigo-500/30'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                 }`}
               >
                 <span>Products</span>
@@ -154,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {activeDropdown === 'products' && (
-                <div className="absolute top-full left-0 w-80 bg-white border border-slate-200 rounded-xl p-3 shadow-xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
+                <div className="absolute top-full left-0 w-80 bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-xl p-3 shadow-2xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">Flagship SaaS Suite</div>
                   <button
                     onClick={() => handleNavClick('edupulse')}
@@ -229,8 +211,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => handleNavClick('services')}
                 className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                   currentPage === 'services' || activeDropdown === 'services'
-                    ? 'text-indigo-600 bg-indigo-50 border border-indigo-200/80'
-                    : 'text-slate-700 hover:text-indigo-600 hover:bg-slate-100'
+                    ? 'text-indigo-400 bg-indigo-500/15 border border-indigo-500/30'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                 }`}
               >
                 <span>Services</span>
@@ -238,7 +220,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {activeDropdown === 'services' && (
-                <div className="absolute top-full left-0 w-80 bg-white border border-slate-200 rounded-xl p-3 shadow-xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
+                <div className="absolute top-full left-0 w-80 bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-xl p-3 shadow-2xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">Engineering Services</div>
                   <button
                     onClick={() => handleNavClick('services')}
@@ -314,8 +296,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => handleNavClick('solutions')}
                 className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                   currentPage === 'solutions' || activeDropdown === 'solutions'
-                    ? 'text-indigo-600 bg-indigo-50 border border-indigo-200/80'
-                    : 'text-slate-700 hover:text-indigo-600 hover:bg-slate-100'
+                    ? 'text-indigo-400 bg-indigo-500/15 border border-indigo-500/30'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                 }`}
               >
                 <span>Solutions</span>
@@ -323,7 +305,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {activeDropdown === 'solutions' && (
-                <div className="absolute top-full left-0 w-72 bg-white border border-slate-200 rounded-xl p-3 shadow-xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
+                <div className="absolute top-full left-0 w-72 bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-xl p-3 shadow-2xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">Industry Solutions</div>
                   <button
                     onClick={() => handleNavClick('solutions-education')}
@@ -365,9 +347,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <button
                 className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1 cursor-pointer ${
-                  activeDropdown === 'company' || currentPage === 'about' || currentPage === 'portfolio' || currentPage === 'careers' || currentPage === 'estimator'
-                    ? 'text-indigo-600 bg-indigo-50 border border-indigo-200/80'
-                    : 'text-slate-700 hover:text-indigo-600 hover:bg-slate-100'
+                  activeDropdown === 'company' || currentPage === 'about' || currentPage === 'portfolio' || currentPage === 'careers'
+                    ? 'text-indigo-400 bg-indigo-500/15 border border-indigo-500/30'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                 }`}
               >
                 <span>Company</span>
@@ -375,7 +357,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {activeDropdown === 'company' && (
-                <div className="absolute top-full right-0 w-72 bg-white border border-slate-200 rounded-xl p-3 shadow-xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
+                <div className="absolute top-full right-0 w-72 bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-xl p-3 shadow-2xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">Company & Tools</div>
                   <button
                     onClick={() => handleNavClick('about')}
@@ -397,13 +379,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <MessageSquare className="w-4 h-4 text-emerald-600" />
                     <span>WhatsApp API Live Sandbox</span>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('estimator')}
-                    className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left text-xs font-semibold text-slate-900"
-                  >
-                    <Calculator className="w-4 h-4 text-amber-600" />
-                    <span>Project Quote & ROI Estimator</span>
                   </button>
                   <button
                     onClick={() => handleNavClick('careers')}
@@ -440,16 +415,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] bg-white text-slate-500 rounded border border-slate-200 font-mono">
                 ⌘K
               </kbd>
-            </button>
-
-            {/* Estimator Button */}
-            <button
-              id="quick-estimator-button"
-              onClick={() => handleNavClick('estimator')}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-200 transition-colors cursor-pointer"
-            >
-              <Calculator className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Get Quote</span>
             </button>
 
             {/* Contact RFP Button */}
@@ -522,13 +487,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-100 font-semibold"
             >
               <span>Client Case Studies & Portfolio</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
-            </button>
-            <button
-              onClick={() => handleNavClick('estimator')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-100 font-semibold"
-            >
-              <span>Cost & ROI Estimator</span>
               <ChevronRight className="w-4 h-4 text-slate-400" />
             </button>
             <button

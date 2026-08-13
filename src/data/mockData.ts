@@ -11,10 +11,7 @@ export const COMPANY_INFO = {
     { label: 'System Uptime SLA', value: '99.98%' },
   ],
   offices: [
-    { city: 'Silicon Valley (HQ)', address: '450 Innovation Way, Suite 800, San Jose, CA 95110', phone: '+1 (408) 555-0192', email: 'us@managemax.tech' },
-    { city: 'London', address: '25 Tech Square, Canary Wharf, London E14 5AB', phone: '+44 20 7946 0912', email: 'uk@managemax.tech' },
-    { city: 'Bangalore Tech Park', address: 'Cyber Towers, Outer Ring Rd, Marathahalli, Bangalore 560103', phone: '+91 80 4012 8800', email: 'asia@managemax.tech' },
-    { city: 'Dubai Internet City', address: 'Building 12, Floor 4, Dubai Internet City, UAE', phone: '+971 4 391 0000', email: 'mena@managemax.tech' },
+    { city: 'Headquarters', address: 'Banka, Bihar, India', phone: '+91 6205208204', email: 'info@managemax.com' },
   ],
 };
 

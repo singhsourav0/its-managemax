@@ -9,7 +9,6 @@ import { SolutionsSection } from './components/SolutionsSection';
 import { ServicesGrid } from './components/ServicesGrid';
 import { WhatsAppSandbox } from './components/WhatsAppSandbox';
 import { PortfolioSection } from './components/PortfolioSection';
-import { ProjectEstimator } from './components/ProjectEstimator';
 import { AboutSection } from './components/AboutSection';
 import { CareersSection } from './components/CareersSection';
 import { ContactSection } from './components/ContactSection';
@@ -25,7 +24,6 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<PageType>('home');
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
   const [selectedProductIdModal, setSelectedProductIdModal] = useState<string | null>(null);
-  const [estimatorDataForContact, setEstimatorDataForContact] = useState<any>(null);
 
   const handleNavigate = (page: PageType) => {
     setCurrentPage(page);
@@ -37,10 +35,6 @@ export default function App() {
     if (currentPage !== 'products') {
       setCurrentPage('products');
     }
-  };
-
-  const handleApplyEstimatorToContact = (estimateData: any) => {
-    setEstimatorDataForContact(estimateData);
   };
 
   return (
@@ -129,13 +123,6 @@ export default function App() {
           <PortfolioSection onNavigate={handleNavigate} />
         )}
 
-        {currentPage === 'estimator' && (
-          <ProjectEstimator
-            onNavigate={handleNavigate}
-            onApplyEstimatorToContact={handleApplyEstimatorToContact}
-          />
-        )}
-
         {currentPage === 'about' && (
           <AboutSection onNavigate={handleNavigate} />
         )}
@@ -147,7 +134,6 @@ export default function App() {
         {currentPage === 'contact' && (
           <ContactSection
             onNavigate={handleNavigate}
-            estimatorData={estimatorDataForContact}
           />
         )}
       </main>
