@@ -1,523 +1,302 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { PageType } from '../types';
-import { 
-  Building2, 
-  Search, 
-  Menu, 
-  X, 
-  MessageSquare, 
-  Sparkles, 
+import { ManageMaxLogo } from './ManageMaxLogo';
+import {
+  Menu,
+  X,
   ChevronDown,
   ChevronRight,
   GraduationCap,
   Stethoscope,
   ShoppingBag,
+  MessageSquare,
   Zap,
-  Code2,
-  Server,
-  ShieldCheck,
-  CloudCog,
-  FileText,
-  Briefcase,
+  Building2,
   Users,
-  PhoneCall
+  PhoneCall,
+  Award
 } from 'lucide-react';
 
 interface NavbarProps {
   currentPage: PageType;
   onNavigate: (page: PageType) => void;
-  onOpenCommandPalette: () => void;
+  onOpenCommandPalette?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   currentPage,
   onNavigate,
-  onOpenCommandPalette
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<'products' | 'services' | 'solutions' | 'company' | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<'company' | 'platform' | 'services' | 'solutions' | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 28);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleNavClick = (page: PageType) => {
     onNavigate(page);
     setMobileMenuOpen(false);
     setActiveDropdown(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const isCompanyActive = ['about', 'careers', 'portfolio'].includes(currentPage);
+  const isPlatformActive = ['products', 'edupulse', 'carematrix', 'logitrack', 'connect360', 'workflowautomate'].includes(currentPage);
+  const isSolutionActive = ['solutions', 'solutions-education', 'solutions-healthcare', 'solutions-retail', 'solutions-sme'].includes(currentPage);
+
   return (
-    <header id="main-navbar" className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/80 text-slate-100 shadow-xl">
-      {/* Top Institutional Utility Header */}
-      <div id="top-announcement-bar" className="bg-slate-900 border-b border-slate-800 px-4 py-1.5 text-xs font-medium text-slate-300">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-4 text-[11px]">
-            <a href="tel:+916205208204" className="flex items-center gap-1.5 hover:text-indigo-300 transition-colors">
-              <PhoneCall className="w-3 h-3 text-indigo-400" />
-              <span>+91 6205208204</span>
-            </a>
-            <span className="text-slate-600 hidden sm:inline">•</span>
-            <a href="mailto:info@managemax.com" className="hidden sm:flex items-center gap-1.5 hover:text-indigo-300 transition-colors">
-              <span>info@managemax.com</span>
-            </a>
-            <span className="text-slate-600 hidden md:inline">•</span>
-            <span className="hidden md:inline text-slate-400 font-normal">ManageMax Solutions Pvt Ltd — Enterprise Management Systems</span>
-          </div>
+    <header
+      id="main-navbar"
+      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+        scrolled ? 'pt-3 px-4 sm:px-6' : 'pt-0 px-0'
+      }`}
+    >
+      <div
+        className={`mx-auto transition-all duration-300 bg-white/95 ${
+          scrolled
+            ? 'max-w-5xl rounded-full border border-slate-200/90 shadow-[0_8px_30px_rgba(11,18,33,0.08)] px-5 sm:px-7'
+            : 'max-w-full border-b border-slate-200/80 px-4 sm:px-8 lg:px-12'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto flex items-center justify-between h-16 sm:h-[4.25rem]">
+          {/* Brand Logo */}
+          <button
+            onClick={() => handleNavClick('home')}
+            className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F94D1E] rounded-lg cursor-pointer py-1"
+            id="navbar-brand-button"
+            aria-label="ManageMax Home"
+          >
+            <ManageMaxLogo size="md" />
+          </button>
 
-          <div className="flex items-center gap-3 text-[11px]">
-            <button 
-              onClick={() => handleNavClick('whatsapp')}
-              className="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-            >
-              <Sparkles className="w-3 h-3" />
-              <span>WhatsApp API Sandbox</span>
-            </button>
-            <span className="text-slate-700">|</span>
-            <button 
-              onClick={() => handleNavClick('contact')}
-              className="text-slate-300 hover:text-white transition-colors cursor-pointer"
-            >
-              Support Portal
-            </button>
-            <span className="text-slate-700">|</span>
-            <button 
-              onClick={() => handleNavClick('contact')}
-              className="text-indigo-400 hover:text-indigo-300 font-bold transition-colors cursor-pointer"
-            >
-              Book a Demo
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-13 sm:h-14">
-          
-          {/* Logo */}
-          <div className="flex items-center gap-2 h-full py-0.5 -ml-2 sm:-ml-4">
-            <button 
-              onClick={() => handleNavClick('home')}
-              className="flex items-center gap-2 text-left group focus:outline-none cursor-pointer h-full"
-              id="navbar-brand-button"
-            >
-              <img src="/logo.png" alt="ManageMax Logo" className="h-14 sm:h-16 w-auto object-contain group-hover:scale-105 transition-transform" />
-            </button>
-          </div>
-
-          {/* Desktop Dropdown Navigation Bar */}
-          <nav className="hidden lg:flex items-center gap-1">
-            
-            {/* Home Link */}
-            <button
-              onClick={() => handleNavClick('home')}
-              className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                currentPage === 'home'
-                  ? 'text-indigo-400 bg-indigo-500/15 border border-indigo-500/30'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
-              }`}
-            >
-              Home
-            </button>
-
-            {/* Products Dropdown */}
-            <div 
+          {/* Desktop Navigation (Right-aligned StackMentalist rhythm) */}
+          <nav className="hidden lg:flex items-center gap-7 xl:gap-8" aria-label="Main navigation">
+            {/* Company Dropdown */}
+            <div
               className="relative"
-              onMouseEnter={() => setActiveDropdown('products')}
+              onMouseEnter={() => setActiveDropdown('company')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <button
-                onClick={() => handleNavClick('products')}
-                className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1 cursor-pointer ${
-                  currentPage === 'products' || activeDropdown === 'products'
-                    ? 'text-indigo-400 bg-indigo-500/15 border border-indigo-500/30'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                onClick={() => handleNavClick('about')}
+                aria-expanded={activeDropdown === 'company'}
+                className={`py-2 text-sm font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
+                  isCompanyActive || activeDropdown === 'company'
+                    ? 'text-[#F94D1E]'
+                    : 'text-[#0B1221] hover:text-[#F94D1E]'
                 }`}
               >
-                <span>Products</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === 'products' ? 'rotate-180' : ''}`} />
+                <span>Company</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'company' ? 'rotate-180' : ''}`} />
               </button>
 
-              {activeDropdown === 'products' && (
-                <div className="absolute top-full left-0 w-80 bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-xl p-3 shadow-2xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">Flagship SaaS Suite</div>
-                  <button
-                    onClick={() => handleNavClick('edupulse')}
-                    className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left cursor-pointer"
-                  >
-                    <GraduationCap className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">EduPulse School ERP</div>
-                      <div className="text-[11px] text-slate-500">RFID attendance, fees, report cards, WhatsApp</div>
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('carematrix')}
-                    className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left cursor-pointer"
-                  >
-                    <Stethoscope className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">CareMatrix Health OS</div>
-                      <div className="text-[11px] text-slate-500">OPD tokens, EHR, lab & pharmacy billing</div>
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('logitrack')}
-                    className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left cursor-pointer"
-                  >
-                    <ShoppingBag className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">LogiTrack & Retail 360</div>
-                      <div className="text-[11px] text-slate-500">Multi-store inventory, POS, fleet tracking</div>
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('connect360')}
-                    className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left cursor-pointer"
-                  >
-                    <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">Connect360 WhatsApp Suite</div>
-                      <div className="text-[11px] text-slate-500">Meta Business API, multi-agent inbox & AI bots</div>
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('workflowautomate')}
-                    className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left cursor-pointer"
-                  >
-                    <Zap className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">WorkflowAutomate SME</div>
-                      <div className="text-[11px] text-slate-500">AI OCR document parsing & invoice workflows</div>
-                    </div>
-                  </button>
-                  <div className="pt-2 border-t border-slate-100 text-center">
-                    <button
-                      onClick={() => handleNavClick('products')}
-                      className="text-xs font-semibold text-indigo-600 hover:underline flex items-center justify-center gap-1 mx-auto"
-                    >
-                      <span>View All Products & Demos</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
+              {activeDropdown === 'company' && (
+                <div className="absolute top-full left-0 pt-2 w-56 z-50">
+                  <div className="bg-white border border-slate-200 rounded-xl p-2 shadow-xl space-y-1">
+                    {[
+                      { page: 'about' as PageType, icon: Building2, label: 'About ManageMax' },
+                      { page: 'portfolio' as PageType, icon: Award, label: 'Key Achievements' },
+                      { page: 'careers' as PageType, icon: Users, label: 'Careers' },
+                    ].map(({ page, icon: Icon, label }) => (
+                      <button
+                        key={page}
+                        onClick={() => handleNavClick(page)}
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#FFF4F0] text-left text-xs font-medium text-[#0B1221] hover:text-[#F94D1E] transition-colors cursor-pointer"
+                      >
+                        <Icon className="w-3.5 h-3.5 text-slate-400" />
+                        <span>{label}</span>
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Services Dropdown */}
-            <div 
+            {/* Platform Dropdown */}
+            <div
               className="relative"
-              onMouseEnter={() => setActiveDropdown('services')}
+              onMouseEnter={() => setActiveDropdown('platform')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <button
-                onClick={() => handleNavClick('services')}
-                className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1 cursor-pointer ${
-                  currentPage === 'services' || activeDropdown === 'services'
-                    ? 'text-indigo-400 bg-indigo-500/15 border border-indigo-500/30'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                onClick={() => handleNavClick('products')}
+                aria-expanded={activeDropdown === 'platform'}
+                className={`py-2 text-sm font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
+                  isPlatformActive || activeDropdown === 'platform'
+                    ? 'text-[#F94D1E]'
+                    : 'text-[#0B1221] hover:text-[#F94D1E]'
                 }`}
               >
-                <span>Services</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === 'services' ? 'rotate-180' : ''}`} />
+                <span>Platform</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'platform' ? 'rotate-180' : ''}`} />
               </button>
 
-              {activeDropdown === 'services' && (
-                <div className="absolute top-full left-0 w-80 bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-xl p-3 shadow-2xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">Engineering Services</div>
-                  <button
-                    onClick={() => handleNavClick('services')}
-                    className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left"
-                  >
-                    <Code2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">Custom Enterprise Software</div>
-                      <div className="text-[11px] text-slate-500">Tailor-made web, mobile & cloud apps</div>
+              {activeDropdown === 'platform' && (
+                <div className="absolute top-full left-0 pt-2 w-72 z-50">
+                  <div className="bg-white border border-slate-200 rounded-xl p-2 shadow-xl space-y-1">
+                    {[
+                      { page: 'edupulse' as PageType, icon: GraduationCap, label: 'EduPulse School ERP' },
+                      { page: 'carematrix' as PageType, icon: Stethoscope, label: 'CareMatrix Health OS' },
+                      { page: 'logitrack' as PageType, icon: ShoppingBag, label: 'LogiTrack & Retail 360' },
+                      { page: 'connect360' as PageType, icon: MessageSquare, label: 'Connect360 WhatsApp API' },
+                      { page: 'workflowautomate' as PageType, icon: Zap, label: 'WorkflowAutomate AI' },
+                    ].map(({ page, icon: Icon, label }) => (
+                      <button
+                        key={page}
+                        onClick={() => handleNavClick(page)}
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#FFF4F0] text-left text-xs font-medium text-[#0B1221] hover:text-[#F94D1E] transition-colors cursor-pointer"
+                      >
+                        <Icon className="w-3.5 h-3.5 text-slate-400" />
+                        <span>{label}</span>
+                      </button>
+                    ))}
+                    <div className="pt-1 border-t border-slate-100">
+                      <button
+                        onClick={() => handleNavClick('products')}
+                        className="w-full py-2 rounded-lg bg-[#0B1221] hover:bg-[#F94D1E] text-white text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                      >
+                        <span>View All Platforms</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </button>
                     </div>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('services')}
-                    className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left"
-                  >
-                    <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">WhatsApp API Integration</div>
-                      <div className="text-[11px] text-slate-500">Official Meta Cloud API & conversational bots</div>
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('services')}
-                    className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left"
-                  >
-                    <Server className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">Managed SaaS & ERP Setup</div>
-                      <div className="text-[11px] text-slate-500">Turnkey data migration, hosting & administration</div>
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('services')}
-                    className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left"
-                  >
-                    <Zap className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">Process & Workflow Automation</div>
-                      <div className="text-[11px] text-slate-500">OCR document parsing & automated billing</div>
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('services')}
-                    className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left"
-                  >
-                    <CloudCog className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">Cloud DevOps & Security</div>
-                      <div className="text-[11px] text-slate-500">Auto-scaling hosting, CI/CD & HIPAA compliance</div>
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('services')}
-                    className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">24/7 Support & SLA Maintenance</div>
-                      <div className="text-[11px] text-slate-500">Guaranteed response contracts & health audits</div>
-                    </div>
-                  </button>
+                  </div>
                 </div>
               )}
             </div>
 
+            {/* Services */}
+            <button
+              onClick={() => handleNavClick('services')}
+              className={`py-2 text-sm font-medium transition-colors cursor-pointer ${
+                currentPage === 'services'
+                  ? 'text-[#F94D1E]'
+                  : 'text-[#0B1221] hover:text-[#F94D1E]'
+              }`}
+            >
+              Services
+            </button>
+
             {/* Solutions Dropdown */}
-            <div 
+            <div
               className="relative"
               onMouseEnter={() => setActiveDropdown('solutions')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <button
                 onClick={() => handleNavClick('solutions')}
-                className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1 cursor-pointer ${
-                  currentPage === 'solutions' || activeDropdown === 'solutions'
-                    ? 'text-indigo-400 bg-indigo-500/15 border border-indigo-500/30'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                aria-expanded={activeDropdown === 'solutions'}
+                className={`py-2 text-sm font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
+                  isSolutionActive || activeDropdown === 'solutions'
+                    ? 'text-[#F94D1E]'
+                    : 'text-[#0B1221] hover:text-[#F94D1E]'
                 }`}
               >
                 <span>Solutions</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === 'solutions' ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'solutions' ? 'rotate-180' : ''}`} />
               </button>
 
               {activeDropdown === 'solutions' && (
-                <div className="absolute top-full left-0 w-72 bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-xl p-3 shadow-2xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">Industry Solutions</div>
-                  <button
-                    onClick={() => handleNavClick('solutions-education')}
-                    className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left text-xs font-semibold text-slate-900 cursor-pointer"
-                  >
-                    <GraduationCap className="w-4 h-4 text-amber-600" />
-                    <span>Education & K-12 Schools</span>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('solutions-healthcare')}
-                    className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left text-xs font-semibold text-slate-900 cursor-pointer"
-                  >
-                    <Stethoscope className="w-4 h-4 text-rose-600" />
-                    <span>Healthcare & Clinics</span>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('solutions-retail')}
-                    className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left text-xs font-semibold text-slate-900 cursor-pointer"
-                  >
-                    <ShoppingBag className="w-4 h-4 text-indigo-600" />
-                    <span>Retail & Supply Chain</span>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('solutions-sme')}
-                    className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left text-xs font-semibold text-slate-900 cursor-pointer"
-                  >
-                    <Zap className="w-4 h-4 text-amber-500" />
-                    <span>SMEs & Business Automation</span>
-                  </button>
+                <div className="absolute top-full left-0 pt-2 w-64 z-50">
+                  <div className="bg-white border border-slate-200 rounded-xl p-2 shadow-xl space-y-1">
+                    {[
+                      { page: 'solutions' as PageType, label: 'All Industry Solutions' },
+                      { page: 'solutions-education' as PageType, label: 'Education & Schools' },
+                      { page: 'solutions-healthcare' as PageType, label: 'Healthcare & Clinics' },
+                      { page: 'solutions-retail' as PageType, label: 'Textiles & Supply Chain' },
+                      { page: 'solutions-sme' as PageType, label: 'AI Vision & Automation' },
+                    ].map(({ page, label }) => (
+                      <button
+                        key={page}
+                        onClick={() => handleNavClick(page)}
+                        className="w-full px-3 py-2 rounded-lg hover:bg-[#FFF4F0] text-left text-xs font-medium text-[#0B1221] hover:text-[#F94D1E] transition-colors cursor-pointer"
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
 
-            {/* Company / More Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setActiveDropdown('company')}
-              onMouseLeave={() => setActiveDropdown(null)}
+            {/* Contact Us */}
+            <button
+              onClick={() => handleNavClick('contact')}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
+                currentPage === 'contact'
+                  ? 'bg-[#F94D1E] text-white'
+                  : 'bg-[#0B1221] hover:bg-[#F94D1E] text-white'
+              }`}
             >
-              <button
-                className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1 cursor-pointer ${
-                  activeDropdown === 'company' || currentPage === 'about' || currentPage === 'portfolio' || currentPage === 'careers'
-                    ? 'text-indigo-400 bg-indigo-500/15 border border-indigo-500/30'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
-                }`}
-              >
-                <span>Company</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === 'company' ? 'rotate-180' : ''}`} />
-              </button>
-
-              {activeDropdown === 'company' && (
-                <div className="absolute top-full right-0 w-72 bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-xl p-3 shadow-2xl space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">Company & Tools</div>
-                  <button
-                    onClick={() => handleNavClick('about')}
-                    className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left text-xs font-semibold text-slate-900"
-                  >
-                    <Users className="w-4 h-4 text-indigo-600" />
-                    <span>About ManageMax Solutions</span>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('portfolio')}
-                    className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left text-xs font-semibold text-slate-900"
-                  >
-                    <FileText className="w-4 h-4 text-emerald-600" />
-                    <span>Case Studies & Client Portfolio</span>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('whatsapp')}
-                    className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left text-xs font-semibold text-slate-900"
-                  >
-                    <MessageSquare className="w-4 h-4 text-emerald-600" />
-                    <span>WhatsApp API Live Sandbox</span>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('careers')}
-                    className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left text-xs font-semibold text-slate-900"
-                  >
-                    <Briefcase className="w-4 h-4 text-sky-600" />
-                    <span>Careers & Hiring</span>
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('contact')}
-                    className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors text-left text-xs font-semibold text-slate-900"
-                  >
-                    <PhoneCall className="w-4 h-4 text-indigo-600" />
-                    <span>Contact & RFP Submission</span>
-                  </button>
-                </div>
-              )}
-            </div>
-
+              Contact Us
+            </button>
           </nav>
 
-          {/* Right Action Controls */}
-          <div className="flex items-center gap-2">
-            
-            {/* Search Command Palette Trigger */}
-            <button
-              id="search-command-button"
-              onClick={onOpenCommandPalette}
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition-colors flex items-center gap-2 text-xs cursor-pointer bg-slate-50"
-              title="Search products, services, case studies (Ctrl + K)"
-            >
-              <Search className="w-4 h-4 text-indigo-600" />
-              <span className="hidden md:inline text-slate-600 font-medium">Search...</span>
-              <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] bg-white text-slate-500 rounded border border-slate-200 font-mono">
-                ⌘K
-              </kbd>
-            </button>
-
-            {/* Contact RFP Button */}
-            <button
-              id="cta-contact-button"
-              onClick={() => handleNavClick('contact')}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-md shadow-indigo-500/20 transition-all cursor-pointer"
-            >
-              <PhoneCall className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Request Demo</span>
-              <span className="sm:hidden">Demo</span>
-            </button>
-
-            {/* Mobile Menu Toggle Button */}
-            <button
-              id="mobile-menu-toggle"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+          {/* Mobile Hamburger */}
+          <button
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="lg:hidden p-2 rounded-lg text-[#0B1221] hover:bg-slate-100 transition-colors cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div id="mobile-navigation-drawer" className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 animate-in slide-in-from-top duration-200 text-xs">
-          <div className="grid grid-cols-1 gap-1">
-            <button
-              onClick={() => handleNavClick('home')}
-              className="w-full text-left px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-100 font-bold"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => handleNavClick('products')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-100 font-semibold"
-            >
-              <span>SaaS Products (EduPulse, CareMatrix, LogiTrack, Connect360)</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
-            </button>
-            <button
-              onClick={() => handleNavClick('solutions')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-100 font-semibold"
-            >
-              <span>Industry Solutions</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
-            </button>
-            <button
-              onClick={() => handleNavClick('services')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-100 font-semibold"
-            >
-              <span>Engineering Services</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
-            </button>
-            <button
-              onClick={() => handleNavClick('whatsapp')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-100 font-semibold"
-            >
-              <span className="flex items-center gap-2">
-                <span>WhatsApp Business API Sandbox</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Live</span>
-              </span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
-            </button>
-            <button
-              onClick={() => handleNavClick('portfolio')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-100 font-semibold"
-            >
-              <span>Client Case Studies & Portfolio</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
-            </button>
-            <button
-              onClick={() => handleNavClick('about')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-100 font-semibold"
-            >
-              <span>About ManageMax Solutions</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
-            </button>
-            <button
-              onClick={() => handleNavClick('careers')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-100 font-semibold"
-            >
-              <span>Careers</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
-            </button>
-            <button
-              onClick={() => handleNavClick('contact')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-100 font-semibold"
-            >
-              <span>Contact & RFP Portal</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
-            </button>
+        <div className="lg:hidden bg-white border-b border-slate-200 px-4 py-5 space-y-3 shadow-xl">
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              { label: 'Home', page: 'home' as PageType },
+              { label: 'Platform', page: 'products' as PageType },
+              { label: 'Services', page: 'services' as PageType },
+              { label: 'Solutions', page: 'solutions' as PageType },
+              { label: 'EduPulse ERP', page: 'edupulse' as PageType },
+              { label: 'CareMatrix OS', page: 'carematrix' as PageType },
+              { label: 'LogiTrack 360', page: 'logitrack' as PageType },
+              { label: 'Achievements', page: 'portfolio' as PageType },
+              { label: 'About Us', page: 'about' as PageType },
+              { label: 'Careers', page: 'careers' as PageType },
+              { label: 'Contact Us', page: 'contact' as PageType },
+            ].map((item) => (
+              <button
+                key={item.page}
+                onClick={() => handleNavClick(item.page)}
+                className={`px-3 py-2.5 rounded-xl text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  currentPage === item.page
+                    ? 'bg-[#FFF4F0] text-[#F94D1E] border border-[#FED7CA]'
+                    : 'bg-[#F8FAFC] text-[#0B1221] border border-slate-200/70'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
 
-          <div className="pt-3 border-t border-slate-200 flex flex-col gap-2">
+          <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+            <a href="tel:+916205208204" className="inline-flex items-center gap-1.5 font-medium hover:text-[#F94D1E]">
+              <PhoneCall className="w-3.5 h-3.5 text-[#F94D1E]" />
+              <span>+91 6205208204</span>
+            </a>
             <button
               onClick={() => handleNavClick('contact')}
-              className="w-full py-2.5 rounded-lg bg-indigo-600 text-white font-bold text-center"
+              className="px-3.5 py-1.5 rounded-full bg-[#F94D1E] text-white font-semibold cursor-pointer"
             >
-              Request Official Demo / RFP
+              Let&apos;s Connect
             </button>
           </div>
         </div>

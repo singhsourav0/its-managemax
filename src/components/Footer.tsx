@@ -2,17 +2,15 @@ import React from 'react';
 import { PageType } from '../types';
 import { COMPANY_INFO } from '../data/mockData';
 import techHeroBanner from '../assets/images/tech_hero_banner_1786479735808.jpg';
+import { ManageMaxLogo } from './ManageMaxLogo';
 import {
-  ShieldCheck,
-  CheckCircle2,
   ArrowRight,
   Mail,
   Phone,
   MapPin,
   Linkedin,
   Twitter,
-  Github,
-  Youtube
+  Github
 } from 'lucide-react';
 
 interface FooterProps {
@@ -20,126 +18,104 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const [newsletterEmail, setNewsletterEmail] = React.useState('');
-  const [subscribed, setSubscribed] = React.useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newsletterEmail) {
-      setSubscribed(true);
-      setTimeout(() => setSubscribed(false), 5000);
-      setNewsletterEmail('');
-    }
-  };
-
   return (
-    <footer id="main-footer" className="relative overflow-hidden bg-slate-950">
-
-      {/* ── Background image layer ── */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${techHeroBanner})` }}
+    <footer id="main-footer" className="mm-cv-auto relative overflow-hidden bg-[#0B1221] text-white">
+      {/* Background image layer */}
+      <img
+        src={techHeroBanner}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none select-none"
       />
-      {/* dark cinematic overlay */}
-      <div className="absolute inset-0 bg-slate-950/80" />
-      {/* gradient fade: transparent top → solid bottom */}
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/75 to-slate-950" />
-      {/* subtle top separator glow */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent" />
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(11,18,33,0.62) 0%, rgba(11,18,33,0.78) 55%, rgba(11,18,33,0.95) 100%)',
+        }}
+      />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#F94D1E]/60 to-transparent" />
 
-      {/* ── Main footer content ── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-6">
-
+      {/* Full-alignment max-w-7xl container with tight vertical spacing */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-2">
         {/* Top CTA strip */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-12 border-b border-white/10">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5 pb-7 border-b border-white/15">
           <div className="max-w-xl">
-            <span className="text-indigo-400 text-xs font-semibold uppercase tracking-widest block mb-2">
+            <span className="text-[#F94D1E] text-xs font-semibold uppercase tracking-widest block mb-1.5">
               Ready to Accelerate Your Operations?
             </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-              Let's Engineer a Solution Scaled<br className="hidden sm:inline" /> to Your Institutional Goals
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight tracking-tight">
+              Let&apos;s Engineer a Solution Scaled to Your Goals
             </h3>
-            <p className="text-slate-400 text-sm mt-2 leading-relaxed">
-              School ERP, Healthcare OS, Retail Logistics, or WhatsApp API — our architects are ready.
+            <p className="text-slate-300 text-sm mt-1.5 leading-relaxed">
+              Education ERP, Textiles, AI Camera Vision, or WhatsApp API — our architects are ready.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={() => onNavigate('contact')}
-              className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/20 transition-all cursor-pointer flex items-center gap-2 group"
+              className="px-6 py-3 rounded-full bg-[#F94D1E] hover:bg-[#E03D10] text-white font-semibold text-sm transition-colors cursor-pointer inline-flex items-center gap-2 group"
             >
               <span>Schedule Free Demo</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </button>
             <button
               onClick={() => onNavigate('contact')}
-              className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-sm border border-white/15 transition-all cursor-pointer backdrop-blur-sm"
+              className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white font-medium text-sm border border-white/20 transition-colors cursor-pointer"
             >
               Contact Sales
             </button>
           </div>
         </div>
 
-        {/* 4-column link grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-12 border-b border-white/10">
-
-          {/* Col 1 — Brand */}
-          <div className="col-span-2 md:col-span-1 space-y-5">
-            <div className="flex items-center gap-2.5">
-              <img src="/logo.png" alt="ManageMax Logo" className="h-10 w-auto object-contain" />
-            </div>
-            <p className="text-slate-400 text-xs leading-relaxed">
-              {COMPANY_INFO.shortDesc}
+        {/* Balanced 4-Column Grid — fills width cleanly with zero dead space */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-8 border-b border-white/10 text-sm">
+          {/* Col 1 — Brand & Social */}
+          <div className="col-span-2 md:col-span-1 space-y-4">
+            <button
+              onClick={() => onNavigate('home')}
+              className="inline-flex items-center bg-white px-3 py-1.5 rounded-xl cursor-pointer focus:outline-none"
+              aria-label="ManageMax Home"
+            >
+              <ManageMaxLogo size="sm" />
+            </button>
+            <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-xs">
+              Engineering AI systems, domain ERPs, and WhatsApp automation built for real operations.
             </p>
-            {/* Trust badges */}
-            <div className="flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] text-slate-300 font-medium">
-                <ShieldCheck className="w-3 h-3 text-indigo-400" /> Meta Partner
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] text-slate-300 font-medium">
-                <CheckCircle2 className="w-3 h-3 text-emerald-400" /> ISO 27001
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] text-slate-300 font-medium">
-                <CheckCircle2 className="w-3 h-3 text-indigo-400" /> HIPAA
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] text-slate-300 font-medium">
-                <CheckCircle2 className="w-3 h-3 text-indigo-400" /> SOC2
-              </span>
-            </div>
-            {/* Social icons */}
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex items-center gap-2.5">
               {[
                 { Icon: Linkedin, label: 'LinkedIn' },
                 { Icon: Twitter, label: 'Twitter' },
                 { Icon: Github, label: 'GitHub' },
-                { Icon: Youtube, label: 'YouTube' },
               ].map(({ Icon, label }) => (
                 <button
                   key={label}
                   aria-label={label}
-                  className="w-8 h-8 rounded-lg bg-white/5 hover:bg-indigo-600/80 border border-white/10 hover:border-indigo-500/50 flex items-center justify-center text-slate-400 hover:text-white transition-all cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#F94D1E] border border-white/15 flex items-center justify-center text-slate-200 hover:text-white transition-colors cursor-pointer"
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-4 h-4" />
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Col 2 — Products */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-bold text-white uppercase tracking-widest">Products</h4>
-            <ul className="space-y-2.5 text-xs text-slate-400">
+          {/* Col 2 — Platform */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold text-white uppercase tracking-widest">Platform</h4>
+            <ul className="space-y-2 text-slate-300 text-xs sm:text-sm">
               {[
                 { label: 'EduPulse School ERP', page: 'edupulse' as PageType },
-                { label: 'CareMatrix Health OS', page: 'carematrix' as PageType },
-                { label: 'LogiTrack & Retail 360', page: 'logitrack' as PageType },
+                { label: 'TexFlow Textile ERP', page: 'products' as PageType },
+                { label: 'VisionGuard AI Camera', page: 'products' as PageType },
+                { label: 'BriefMind AI Reports', page: 'workflowautomate' as PageType },
                 { label: 'Connect360 WhatsApp API', page: 'connect360' as PageType },
-                { label: 'WorkflowAutomate SME', page: 'workflowautomate' as PageType },
               ].map(({ label, page }) => (
                 <li key={label}>
                   <button
                     onClick={() => onNavigate(page)}
-                    className="hover:text-indigo-400 transition-colors text-left cursor-pointer"
+                    className="hover:text-[#F94D1E] transition-colors text-left cursor-pointer"
                   >
                     {label}
                   </button>
@@ -148,22 +124,21 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Col 3 — Services & Company */}
-          <div className="space-y-4">
+          {/* Col 3 — Company */}
+          <div className="space-y-3">
             <h4 className="text-xs font-bold text-white uppercase tracking-widest">Company</h4>
-            <ul className="space-y-2.5 text-xs text-slate-400">
+            <ul className="space-y-2 text-slate-300 text-xs sm:text-sm">
               {[
                 { label: 'About ManageMax', page: 'about' as PageType },
                 { label: 'Services', page: 'services' as PageType },
                 { label: 'Solutions', page: 'solutions' as PageType },
-                { label: 'Case Studies', page: 'portfolio' as PageType },
+                { label: 'Achievements', page: 'portfolio' as PageType },
                 { label: 'Careers', page: 'careers' as PageType },
-                { label: 'WhatsApp Sandbox', page: 'whatsapp' as PageType },
               ].map(({ label, page }) => (
                 <li key={label}>
                   <button
                     onClick={() => onNavigate(page)}
-                    className="hover:text-indigo-400 transition-colors text-left cursor-pointer"
+                    className="hover:text-[#F94D1E] transition-colors text-left cursor-pointer"
                   >
                     {label}
                   </button>
@@ -172,82 +147,47 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Col 4 — Contact + Newsletter */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-bold text-white uppercase tracking-widest">Get in Touch</h4>
-            <ul className="space-y-3 text-xs text-slate-400">
-              <li className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-indigo-400 shrink-0 mt-0.5" />
+          {/* Col 4 — Contact */}
+          <div className="col-span-2 md:col-span-1 space-y-3">
+            <h4 className="text-xs font-bold text-white uppercase tracking-widest">Contact</h4>
+            <div className="space-y-2.5 text-slate-300 text-xs sm:text-sm">
+              <div className="flex items-center gap-2.5">
+                <MapPin className="w-4 h-4 text-[#F94D1E] shrink-0" />
                 <span>{COMPANY_INFO.offices[0].address}</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                <a href={`tel:${COMPANY_INFO.offices[0].phone}`} className="hover:text-indigo-400 transition-colors">
-                  {COMPANY_INFO.offices[0].phone}
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                <a href={`mailto:${COMPANY_INFO.offices[0].email}`} className="hover:text-indigo-400 transition-colors">
-                  {COMPANY_INFO.offices[0].email}
-                </a>
-              </li>
-            </ul>
-
-            {/* Newsletter */}
-            <div className="pt-2">
-              <p className="text-[11px] font-semibold text-slate-300 mb-2">Product Release Digest</p>
-              {subscribed ? (
-                <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>You're subscribed!</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex gap-2">
-                  <input
-                    type="email"
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    placeholder="your@email.com"
-                    required
-                    className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 flex-1 min-w-0"
-                  />
-                  <button
-                    type="submit"
-                    className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors cursor-pointer shrink-0"
-                  >
-                    Join
-                  </button>
-                </form>
-              )}
+              </div>
+              <a href={`tel:${COMPANY_INFO.offices[0].phone}`} className="flex items-center gap-2.5 hover:text-[#F94D1E] transition-colors">
+                <Phone className="w-4 h-4 text-[#F94D1E] shrink-0" />
+                <span>{COMPANY_INFO.offices[0].phone}</span>
+              </a>
+              <a href={`mailto:${COMPANY_INFO.offices[0].email}`} className="flex items-center gap-2.5 hover:text-[#F94D1E] transition-colors">
+                <Mail className="w-4 h-4 text-[#F94D1E] shrink-0" />
+                <span>{COMPANY_INFO.offices[0].email}</span>
+              </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom legal bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 pb-4 text-[11px] text-slate-500">
+        {/* Bottom bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-4 pb-1 text-xs text-slate-400">
           <span>© {new Date().getFullYear()} ManageMax Solutions Pvt Ltd. All rights reserved.</span>
           <div className="flex items-center gap-4">
-            {['About Company', 'Privacy Policy', 'Terms of Service', 'Careers'].map((item, i) => (
-              <button
-                key={item}
-                onClick={() => onNavigate(i === 0 ? 'about' : i === 3 ? 'careers' : 'contact')}
-                className="hover:text-slate-300 transition-colors cursor-pointer"
-              >
-                {item}
-              </button>
-            ))}
+            <button onClick={() => onNavigate('contact')} className="hover:text-white transition-colors cursor-pointer">
+              Privacy Policy
+            </button>
+            <button onClick={() => onNavigate('contact')} className="hover:text-white transition-colors cursor-pointer">
+              Terms
+            </button>
           </div>
         </div>
       </div>
 
-      {/* ── Giant company name ── */}
-      <div className="relative z-10 w-full overflow-hidden select-none pb-2 sm:pb-4">
+      {/* Giant company name at bottom-most */}
+      <div className="relative z-10 w-full overflow-hidden select-none pb-2">
         <p
-          className="text-center font-black uppercase leading-none tracking-tighter whitespace-nowrap"
+          className="text-center font-black uppercase leading-none whitespace-nowrap"
           style={{
             fontSize: 'clamp(3.5rem, 14vw, 13rem)',
-            background: 'linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.03) 100%)',
+            background: 'linear-gradient(180deg, rgba(255,255,255,0.13) 0%, rgba(249,77,30,0.08) 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
@@ -257,7 +197,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           ManageMax
         </p>
       </div>
-
     </footer>
   );
 };

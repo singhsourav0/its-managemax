@@ -22,7 +22,14 @@ export interface SaaSProduct {
   id: string;
   name: string;
   tagline: string;
-  sector: 'Education' | 'Healthcare' | 'Retail & Logistics' | 'Business Automation' | 'Communication';
+  sector:
+    | 'Education'
+    | 'Healthcare'
+    | 'Textiles & Manufacturing'
+    | 'AI Vision & Intelligence'
+    | 'Retail & Logistics'
+    | 'Business Automation'
+    | 'Communication';
   badge: string;
   description: string;
   keyFeatures: string[];

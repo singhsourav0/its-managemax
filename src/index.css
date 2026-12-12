@@ -1,105 +1,179 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --mm-navy: #0B1221;
+    --mm-navy-soft: #162033;
+    --mm-orange: #F94D1E;
+    --mm-orange-hover: #E03D10;
+    --mm-surface: #FFFFFF;
+    --mm-surface-muted: #F8FAFC;
+    --mm-border: #E2E8F0;
+  }
+
+  html {
+    background-color: #FFFFFF;
+    color: #0B1221;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    overflow-anchor: none;
+  }
+
   body {
-    background-color: #0B0F19;
-    color: #F1F5F9;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    overflow-x: hidden;
+    background-color: #FFFFFF;
+    color: #0B1221;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: clip;
+    overflow-anchor: none;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-/* Glassmorphism & Modern UI Utilities */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Lightweight CSS architectural grid (zero DOM nodes, zero blur cost) */
+.mm-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(11, 18, 33, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 18, 33, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.glass-card {
-  background: rgba(30, 41, 59, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-}
-
-.glass-card-light {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 10px 40px -10px rgba(79, 70, 229, 0.08);
-}
-
-/* Ambient Glow Effects */
-.glow-border {
-  position: relative;
-}
-
-.glow-border::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.6), rgba(168, 85, 247, 0.4), rgba(16, 185, 129, 0.4));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Pulsing radar dot */
-@keyframes pulse-radar {
+/* Active GPU-composited hero ambient gradient drift (0 repaint lag) */
+@keyframes mm-hero-drift-a {
   0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    transform: translate3d(-6%, -4%, 0) scale(1);
   }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.08);
   }
   100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    transform: translate3d(-4%, 10%, 0) scale(0.98);
   }
 }
 
-.radar-dot {
-  animation: pulse-radar 2s infinite;
+@keyframes mm-hero-drift-b {
+  0% {
+    transform: translate3d(6%, 4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(4%, -8%, 0) scale(1.02);
+  }
 }
 
-/* Subtle gradient text shimmers */
-.gradient-text-hero {
-  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #06B6D4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.mm-hero-orb-a {
+  animation: mm-hero-drift-a 14s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-.gradient-text-light {
-  background: linear-gradient(135deg, #1E1B4B 0%, #4338CA 50%, #0D9488 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.mm-hero-orb-b {
+  animation: mm-hero-drift-b 18s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-/* Custom Scrollbar */
+/* Neutralized scroll-anchoring helper (keeps layout height predictable) */
+.mm-cv-auto {
+  overflow-anchor: none;
+}
+
+/* GPU-composited marquee right-to-left (Key Achievements) */
+@keyframes mm-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* GPU-composited seamless infinite left-to-right marquee */
+@keyframes mm-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mm-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mm-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.mm-marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  animation: mm-marquee-ltr 38s linear infinite;
+  will-change: transform;
+}
+
+.mm-marquee-track-ltr-slow {
+  display: flex;
+  width: max-content;
+  animation: mm-marquee-ltr 46s linear infinite;
+  will-change: transform;
+}
+
+.mm-marquee-wrap:hover .mm-marquee-track,
+.mm-marquee-wrap:hover .mm-marquee-track-ltr,
+.mm-marquee-wrap:hover .mm-marquee-track-ltr-slow {
+  animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Crisp card shadow without heavy GPU blur */
+.mm-card-shadow {
+  box-shadow:
+    0 1px 2px rgba(11, 18, 33, 0.04),
+    0 12px 32px -12px rgba(11, 18, 33, 0.08);
+}
+
+/* Subtle light-mode scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0F172A;
+  background: #F8FAFC;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
+  background: #CBD5E1;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #94A3B8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mm-marquee-track,
+  .mm-marquee-track-ltr,
+  .mm-marquee-track-ltr-slow,
+  .mm-hero-orb-a,
+  .mm-hero-orb-b {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -70,38 +70,37 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
   ];
 
   return (
-    <div id="edupulse-product-page" className="bg-slate-50 text-slate-900 min-h-screen pb-20">
+    <div id="edupulse-product-page" className="bg-white text-[#0B1221] min-h-screen pb-20">
       
       {/* Product Hero Banner */}
-      <section className="bg-slate-900 text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-800 relative overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+      <section className="relative bg-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200 overflow-hidden">
+        <div className="absolute inset-0 mm-grid-bg pointer-events-none opacity-60" />
 
         <div className="max-w-7xl mx-auto space-y-8 relative z-10">
           
           {/* Breadcrumb & Badge */}
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <button onClick={() => onNavigate('home')} className="text-slate-400 hover:text-white transition-colors cursor-pointer">Home</button>
-            <span className="text-slate-600">/</span>
-            <button onClick={() => onNavigate('products')} className="text-slate-400 hover:text-white transition-colors cursor-pointer">Products</button>
-            <span className="text-slate-600">/</span>
-            <span className="text-amber-400 font-bold">EduPulse School ERP</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+            <button onClick={() => onNavigate('home')} className="hover:text-[#0B1221] transition-colors cursor-pointer">Home</button>
+            <span>/</span>
+            <button onClick={() => onNavigate('products')} className="hover:text-[#0B1221] transition-colors cursor-pointer">Products</button>
+            <span>/</span>
+            <span className="text-[#F94D1E] font-semibold">EduPulse School ERP</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold">
-                <GraduationCap className="w-4 h-4 text-amber-400" />
-                <span>EduPulse School ERP v4.8 • Meta Verified WhatsApp Partner</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4F0] border border-[#FED7CA] text-[#F94D1E] text-xs font-semibold">
+                <GraduationCap className="w-4 h-4" />
+                <span>EduPulse School ERP v4.8 · Meta Verified WhatsApp Partner</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                Complete School Software & Parent Connect Platform
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-tight">
+                Complete School Software &amp; Parent Connect Platform
               </h1>
 
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                EduPulse is an end-to-end cloud School Management ERP engineered for K-12 schools, colleges, and educational groups. Streamline admissions, RFID attendance, online fee collection, automated report card generation, school bus GPS tracking, and instant WhatsApp parent notifications.
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                EduPulse is an end-to-end cloud School Management ERP engineered for K-12 schools, colleges, and educational groups. Streamline admissions, RFID attendance, online fee collection, automated report cards, bus GPS tracking, and instant WhatsApp parent alerts.
               </p>
 
               {/* Action Buttons */}
@@ -111,7 +110,7 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
                     setActiveTab('demo');
                     document.getElementById('edupulse-interactive-sandbox')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition-all cursor-pointer flex items-center gap-2"
+                  className="px-6 py-3 rounded-xl bg-[#F94D1E] hover:bg-[#E03D10] text-white font-semibold text-xs transition-colors cursor-pointer flex items-center gap-2"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Try Interactive School Demo</span>
@@ -119,89 +118,89 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
 
                 <button
                   onClick={() => onNavigate('contact')}
-                  className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 transition-colors cursor-pointer flex items-center gap-2"
+                  className="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-[#0B1221] font-semibold text-xs border border-slate-300 transition-colors cursor-pointer flex items-center gap-2"
                 >
-                  <PhoneCall className="w-4 h-4 text-amber-400" />
-                  <span>Request School Pricing & RFP</span>
+                  <PhoneCall className="w-4 h-4 text-[#F94D1E]" />
+                  <span>Request School Pricing &amp; RFP</span>
                 </button>
 
                 <button
-                  onClick={() => onNavigate('estimator')}
-                  className="px-5 py-3 rounded-xl bg-slate-900/80 text-slate-300 hover:text-white font-semibold text-xs border border-slate-800 transition-colors cursor-pointer"
+                  onClick={() => onNavigate('solutions-education')}
+                  className="px-5 py-3 rounded-xl bg-[#F8FAFC] text-[#0B1221] hover:bg-slate-100 font-semibold text-xs border border-slate-200 transition-colors cursor-pointer"
                 >
-                  Calculate ROI
+                  Education Architecture
                 </button>
               </div>
 
               {/* Key Highlights Bar */}
-              <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-slate-800 text-xs">
+              <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-slate-200 text-xs">
                 <div>
-                  <span className="text-2xl font-extrabold text-amber-400 block">450+</span>
-                  <span className="text-slate-400 text-[11px]">Schools Managed</span>
+                  <span className="text-2xl font-extrabold text-[#0B1221] block">450+</span>
+                  <span className="text-slate-500 text-[11px]">Schools Managed</span>
                 </div>
                 <div>
-                  <span className="text-2xl font-extrabold text-amber-400 block">1.2M+</span>
-                  <span className="text-slate-400 text-[11px]">Students & Parents</span>
+                  <span className="text-2xl font-extrabold text-[#F94D1E] block">1.2M+</span>
+                  <span className="text-slate-500 text-[11px]">Students &amp; Parents</span>
                 </div>
                 <div>
-                  <span className="text-2xl font-extrabold text-emerald-400 block">99.8%</span>
-                  <span className="text-slate-400 text-[11px]">Parent WhatsApp Open Rate</span>
+                  <span className="text-2xl font-extrabold text-emerald-600 block">99.8%</span>
+                  <span className="text-slate-500 text-[11px]">WhatsApp Open Rate</span>
                 </div>
                 <div>
-                  <span className="text-2xl font-extrabold text-indigo-400 block">15 hrs/wk</span>
-                  <span className="text-slate-400 text-[11px]">Saved Per Teacher</span>
+                  <span className="text-2xl font-extrabold text-[#0B1221] block">15 hrs/wk</span>
+                  <span className="text-slate-500 text-[11px]">Saved Per Teacher</span>
                 </div>
               </div>
 
             </div>
 
             {/* Right Card Graphic Preview */}
-            <div className="lg:col-span-5 bg-slate-800/90 border border-slate-700 rounded-2xl p-6 shadow-2xl space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-700 pb-3">
+            <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 mm-hero-frame-shadow space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-rose-500" />
-                  <div className="w-3 h-3 rounded-full bg-amber-500" />
-                  <div className="w-3 h-3 rounded-full bg-emerald-500" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#F94D1E]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                 </div>
-                <span className="text-[10px] font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                <span className="text-[10px] font-mono text-[#F94D1E] bg-[#FFF4F0] px-2 py-0.5 rounded border border-[#FED7CA] font-semibold">
                   EduPulse Live ERP Node
                 </span>
               </div>
 
               <div className="space-y-3">
-                <div className="bg-slate-900 p-3 rounded-xl border border-slate-700/80 flex items-center justify-between">
+                <div className="bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] text-slate-400 block uppercase font-bold">Today's Gate Attendance</span>
-                    <span className="text-xl font-bold text-white">2,410 / 2,450 <span className="text-xs text-emerald-400 font-normal">(98.3%)</span></span>
+                    <span className="text-[10px] text-slate-500 block uppercase font-bold">Today&apos;s Gate Attendance</span>
+                    <span className="text-xl font-extrabold text-[#0B1221]">2,410 / 2,450 <span className="text-xs text-emerald-600 font-medium">(98.3%)</span></span>
                   </div>
-                  <UserCheck className="w-8 h-8 text-emerald-400" />
+                  <UserCheck className="w-7 h-7 text-emerald-600" />
                 </div>
 
-                <div className="bg-slate-900 p-3 rounded-xl border border-slate-700/80 flex items-center justify-between">
+                <div className="bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] text-slate-400 block uppercase font-bold">Online Fees Collected Today</span>
-                    <span className="text-xl font-bold text-emerald-400">$18,450 <span className="text-xs text-slate-400 font-normal">(42 UPI/Card txns)</span></span>
+                    <span className="text-[10px] text-slate-500 block uppercase font-bold">Online Fees Collected Today</span>
+                    <span className="text-xl font-extrabold text-[#0B1221]">$18,450 <span className="text-xs text-slate-500 font-normal">(42 UPI txns)</span></span>
                   </div>
-                  <CreditCard className="w-8 h-8 text-amber-400" />
+                  <CreditCard className="w-7 h-7 text-[#F94D1E]" />
                 </div>
 
-                <div className="bg-slate-900 p-3 rounded-xl border border-slate-700/80 space-y-2">
+                <div className="bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-300 font-medium flex items-center gap-1">
-                      <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="text-[#0B1221] font-semibold flex items-center gap-1.5">
+                      <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
                       Auto WhatsApp Parent Reminders
                     </span>
-                    <span className="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">Active</span>
+                    <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">Active</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 font-mono bg-slate-950 p-2 rounded border border-slate-800">
-                    "Dear Parent, Fee installment for Term-2 ($450) is due. Tap link to pay via UPI: https://pay.edupulse.in/t2/9821"
+                  <p className="text-[11px] text-slate-600 font-mono bg-white p-2.5 rounded-lg border border-slate-200">
+                    &ldquo;Dear Parent, Term-2 fee installment ($450) is due. Tap link to pay via UPI: https://pay.edupulse.in/t2/9821&rdquo;
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 text-center">
-                <span className="text-[11px] text-slate-400">
-                  🔒 Encrypted • CBSE / ICSE / IB Board Compliant
+              <div className="pt-1 text-center">
+                <span className="text-[11px] text-slate-500">
+                  Encrypted · CBSE / ICSE / IB Board Compliant
                 </span>
               </div>
 
@@ -213,8 +212,8 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
       </section>
 
       {/* Navigation Sub-Tabs */}
-      <div className="sticky top-16 z-30 bg-white border-b border-slate-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto no-scrollbar gap-2 py-3 text-xs font-bold">
+      <div className="sticky top-16 z-30 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto no-scrollbar gap-2 py-3 text-xs font-semibold">
           {[
             { id: 'overview', label: 'Product Overview' },
             { id: 'features', label: 'Core Modules & Features' },
@@ -229,10 +228,10 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
                 setActiveTab(tab.id as any);
                 document.getElementById(`edupulse-${tab.id}-section`)?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className={`px-4 py-2 rounded-xl shrink-0 transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-xl shrink-0 transition-colors cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-[#0B1221] text-white'
+                  : 'text-slate-600 hover:text-[#0B1221] hover:bg-slate-100'
               }`}
             >
               {tab.label}
@@ -324,7 +323,7 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
         {/* Section 2: Core Modules & Features Grid */}
         <section id="edupulse-features-section" className="space-y-8 scroll-mt-28">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-indigo-700 text-xs font-bold uppercase tracking-wider bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
+            <span className="text-[#F94D1E] text-xs font-semibold uppercase tracking-wider bg-[#FFF4F0] border border-[#FED7CA] px-3 py-1 rounded-full">
               Modular Architecture
             </span>
             <h2 className="text-3xl font-extrabold text-slate-900">
@@ -482,10 +481,10 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
         </section>
 
         {/* Section 4: Interactive Live Sandbox Demo */}
-        <section id="edupulse-interactive-sandbox" className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl scroll-mt-28 border border-slate-800">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <section id="edupulse-interactive-sandbox" className="bg-[#0B1221] text-white rounded-3xl p-6 sm:p-8 space-y-6 scroll-mt-28 border border-slate-800">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-white/10 pb-4">
             <div>
-              <span className="text-amber-400 text-xs font-bold uppercase tracking-wider block mb-1">
+              <span className="text-[#F94D1E] text-xs font-bold uppercase tracking-wider block mb-1">
                 Interactive Product Simulator
               </span>
               <h3 className="text-2xl font-extrabold text-white">
@@ -497,7 +496,7 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
             </div>
 
             {/* Sandbox Module Tabs */}
-            <div className="flex flex-wrap gap-1.5 p-1 bg-slate-950 rounded-xl border border-slate-800">
+            <div className="flex flex-wrap gap-1.5 p-1 bg-slate-950 rounded-xl border border-white/10">
               {[
                 { id: 'dashboard', label: 'Admin Dashboard' },
                 { id: 'attendance', label: 'RFID Attendance' },
@@ -508,9 +507,9 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
                 <button
                   key={m.id}
                   onClick={() => setDemoActiveModule(m.id as any)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     demoActiveModule === m.id
-                      ? 'bg-amber-500 text-slate-950 shadow'
+                      ? 'bg-[#F94D1E] text-white'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
@@ -671,7 +670,7 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
                       <span className="font-bold text-white text-sm">Student Preview: Rohan Verma (10-A)</span>
                       <span className="text-[10px] text-slate-400 block">Term 1 Examinations 2026</span>
                     </div>
-                    <button className="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] flex items-center gap-1 cursor-pointer">
+                    <button className="px-3 py-1.5 rounded bg-[#F94D1E] hover:bg-[#E03D10] text-white font-bold text-[11px] flex items-center gap-1 cursor-pointer">
                       <Download className="w-3.5 h-3.5" />
                       <span>Download PDF Report Card</span>
                     </button>
@@ -823,7 +822,7 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
         {/* Section 6: FAQs */}
         <section id="edupulse-faq-section" className="space-y-8 scroll-mt-28">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-indigo-700 text-xs font-bold uppercase tracking-wider bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
+            <span className="text-[#F94D1E] text-xs font-semibold uppercase tracking-wider bg-[#FFF4F0] border border-[#FED7CA] px-3 py-1 rounded-full">
               Got Questions?
             </span>
             <h2 className="text-3xl font-extrabold text-slate-900">
@@ -862,9 +861,9 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
         </section>
 
         {/* Section 7: Final CTA */}
-        <section className="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-2xl relative overflow-hidden">
+        <section className="bg-[#0B1221] text-white rounded-3xl p-8 sm:p-12 text-center space-y-6 relative overflow-hidden">
           <div className="max-w-2xl mx-auto space-y-4">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-wider bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+            <span className="text-[#F94D1E] text-xs font-bold uppercase tracking-wider bg-[#F94D1E]/15 px-3 py-1 rounded-full border border-[#F94D1E]/30">
               Deploy EduPulse For Your School
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -876,16 +875,16 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <button
                 onClick={() => onNavigate('contact')}
-                className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition-all cursor-pointer flex items-center gap-2"
+                className="px-6 py-3 rounded-xl bg-[#F94D1E] hover:bg-[#E03D10] text-white font-semibold text-xs transition-colors cursor-pointer flex items-center gap-2"
               >
                 <PhoneCall className="w-4 h-4" />
                 <span>Schedule Personal Demo</span>
               </button>
               <button
-                onClick={() => onNavigate('estimator')}
-                className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 transition-colors cursor-pointer"
+                onClick={() => onNavigate('whatsapp')}
+                className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/15 transition-colors cursor-pointer"
               >
-                Estimate Implementation Cost
+                Test WhatsApp Sandbox
               </button>
             </div>
           </div>

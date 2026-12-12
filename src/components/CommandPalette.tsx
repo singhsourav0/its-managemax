@@ -1,11 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PageType } from '../types';
 import { SAAS_PRODUCTS, SERVICES, CASE_STUDIES, JOB_OPENINGS } from '../data/mockData';
-import { 
-  Search, 
-  X, 
-  ChevronRight
-} from 'lucide-react';
+import { Search, X, ChevronRight } from 'lucide-react';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -24,10 +20,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        if (isOpen) onClose();
-      }
       if (e.key === 'Escape' && isOpen) {
         onClose();
       }
@@ -38,60 +30,61 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   if (!isOpen) return null;
 
-  const filteredProducts = SAAS_PRODUCTS.filter((p) =>
-    p.name.toLowerCase().includes(query.toLowerCase()) ||
-    p.description.toLowerCase().includes(query.toLowerCase())
+  const q = query.toLowerCase();
+  const filteredProducts = SAAS_PRODUCTS.filter(
+    (p) => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)
   );
-
-  const filteredServices = SERVICES.filter((s) =>
-    s.title.toLowerCase().includes(query.toLowerCase()) ||
-    s.shortDesc.toLowerCase().includes(query.toLowerCase())
+  const filteredServices = SERVICES.filter(
+    (s) => s.title.toLowerCase().includes(q) || s.shortDesc.toLowerCase().includes(q)
   );
-
-  const filteredStudies = CASE_STUDIES.filter((c) =>
-    c.title.toLowerCase().includes(query.toLowerCase()) ||
-    c.clientName.toLowerCase().includes(query.toLowerCase())
+  const filteredStudies = CASE_STUDIES.filter(
+    (c) => c.title.toLowerCase().includes(q) || c.clientName.toLowerCase().includes(q)
   );
-
-  const filteredJobs = JOB_OPENINGS.filter((j) =>
-    j.title.toLowerCase().includes(query.toLowerCase()) ||
-    j.department.toLowerCase().includes(query.toLowerCase())
+  const filteredJobs = JOB_OPENINGS.filter(
+    (j) => j.title.toLowerCase().includes(q) || j.department.toLowerCase().includes(q)
   );
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-24 p-4 text-slate-900">
-      <div className="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full p-4 shadow-2xl relative space-y-4 animate-in zoom-in-95 duration-150">
-        
-        {/* Search Input Bar */}
+    <div
+      className="fixed inset-0 z-50 bg-[#0B1221]/40 flex items-start justify-center pt-16 sm:pt-24 p-4 text-[#0B1221]"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Global search"
+    >
+      <div
+        className="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full p-4 shadow-2xl space-y-4"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="relative flex items-center border-b border-slate-200 pb-3">
-          <Search className="w-5 h-5 text-slate-400 absolute left-3" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Type to search SaaS products, services, case studies, jobs..."
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+            placeholder="Search SaaS products, services, case studies, careers..."
+            className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl pl-9 pr-10 py-2.5 text-sm text-[#0B1221] placeholder-slate-400 focus:outline-none focus:border-[#F94D1E]"
           />
           <button
             onClick={onClose}
-            className="absolute right-3 p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer"
+            aria-label="Close search"
+            className="absolute right-3 p-1 rounded-lg text-slate-400 hover:text-[#0B1221] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Quick Nav Shortcuts */}
         <div className="flex flex-wrap gap-1.5 text-xs text-slate-600">
           <span className="text-[10px] uppercase font-bold text-slate-400 self-center mr-1">Quick Pages:</span>
           {[
             { id: 'products', name: 'SaaS Products' },
+            { id: 'solutions', name: 'Solutions' },
             { id: 'services', name: 'Services' },
             { id: 'whatsapp', name: 'WhatsApp Sandbox' },
-            { id: 'estimator', name: 'Project Estimator' },
-            { id: 'portfolio', name: 'Portfolio' },
+            { id: 'portfolio', name: 'Case Studies' },
             { id: 'careers', name: 'Careers' },
-            { id: 'contact', name: 'Contact Us' }
+            { id: 'contact', name: 'Contact Us' },
           ].map((p) => (
             <button
               key={p.id}
@@ -99,118 +92,119 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 onClose();
                 onNavigate(p.id as PageType);
               }}
-              className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-medium cursor-pointer transition-colors"
+              className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-[#FFF4F0] border border-slate-200 hover:border-[#FED7CA] text-[#0B1221] font-medium cursor-pointer transition-colors"
             >
               {p.name}
             </button>
           ))}
         </div>
 
-        {/* Search Results List */}
-        <div className="max-h-80 overflow-y-auto space-y-4 text-xs divide-y divide-slate-100 pt-2">
-          
-          {/* Products Results */}
+        <div className="max-h-80 overflow-y-auto space-y-4 text-xs divide-y divide-slate-100 pt-1">
           {filteredProducts.length > 0 && (
             <div className="space-y-1.5">
-              <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider block">SaaS Products</span>
+              <span className="text-[10px] font-bold text-[#F94D1E] uppercase tracking-wider block">
+                SaaS Products
+              </span>
               {filteredProducts.map((p) => (
-                <div
+                <button
                   key={p.id}
                   onClick={() => {
                     onClose();
                     onOpenProductDemo(p.id);
                   }}
-                  className="p-2 rounded-lg bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 flex items-center justify-between cursor-pointer transition-colors"
+                  className="w-full text-left p-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#FFF4F0] border border-slate-200 flex items-center justify-between cursor-pointer transition-colors"
                 >
                   <div>
-                    <span className="font-bold text-slate-900 block">{p.name}</span>
+                    <span className="font-bold text-[#0B1221] block">{p.name}</span>
                     <span className="text-[11px] text-slate-500">{p.tagline}</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200">
-                    Live Demo &rarr;
+                  <span className="px-2 py-0.5 rounded text-[10px] bg-white text-[#F94D1E] font-semibold border border-[#FED7CA] shrink-0">
+                    Demo &rarr;
                   </span>
-                </div>
+                </button>
               ))}
             </div>
           )}
 
-          {/* Services Results */}
           {filteredServices.length > 0 && (
             <div className="space-y-1.5 pt-2">
-              <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider block">Services & Solutions</span>
+              <span className="text-[10px] font-bold text-[#0B1221] uppercase tracking-wider block">
+                Engineering Services
+              </span>
               {filteredServices.map((s) => (
-                <div
+                <button
                   key={s.id}
                   onClick={() => {
                     onClose();
                     onNavigate('services');
                   }}
-                  className="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center justify-between cursor-pointer transition-colors"
+                  className="w-full text-left p-2.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 flex items-center justify-between cursor-pointer transition-colors"
                 >
                   <div>
-                    <span className="font-bold text-slate-900 block">{s.title}</span>
+                    <span className="font-bold text-[#0B1221] block">{s.title}</span>
                     <span className="text-[11px] text-slate-500">{s.shortDesc}</span>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
-                </div>
+                  <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                </button>
               ))}
             </div>
           )}
 
-          {/* Case Studies Results */}
           {filteredStudies.length > 0 && (
             <div className="space-y-1.5 pt-2">
-              <span className="text-[10px] font-bold text-rose-600 uppercase tracking-wider block">Case Studies</span>
+              <span className="text-[10px] font-bold text-[#F94D1E] uppercase tracking-wider block">
+                Case Studies
+              </span>
               {filteredStudies.map((c) => (
-                <div
+                <button
                   key={c.id}
                   onClick={() => {
                     onClose();
                     onNavigate('portfolio');
                   }}
-                  className="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center justify-between cursor-pointer transition-colors"
+                  className="w-full text-left p-2.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 flex items-center justify-between cursor-pointer transition-colors"
                 >
                   <div>
-                    <span className="font-bold text-slate-900 block">{c.clientName}</span>
+                    <span className="font-bold text-[#0B1221] block">{c.clientName}</span>
                     <span className="text-[11px] text-slate-500">{c.title}</span>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
-                </div>
+                  <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                </button>
               ))}
             </div>
           )}
 
-          {/* Careers Results */}
           {filteredJobs.length > 0 && (
             <div className="space-y-1.5 pt-2">
-              <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider block">Careers & Openings</span>
+              <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">
+                Careers &amp; Openings
+              </span>
               {filteredJobs.map((j) => (
-                <div
+                <button
                   key={j.id}
                   onClick={() => {
                     onClose();
                     onNavigate('careers');
                   }}
-                  className="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center justify-between cursor-pointer transition-colors"
+                  className="w-full text-left p-2.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 flex items-center justify-between cursor-pointer transition-colors"
                 >
                   <div>
-                    <span className="font-bold text-slate-900 block">{j.title}</span>
-                    <span className="text-[11px] text-slate-500">{j.department} • {j.location}</span>
+                    <span className="font-bold text-[#0B1221] block">{j.title}</span>
+                    <span className="text-[11px] text-slate-500">
+                      {j.department} · {j.location}
+                    </span>
                   </div>
-                  <span className="text-[10px] font-semibold text-emerald-700">{j.salaryRange}</span>
-                </div>
+                  <span className="text-[10px] font-semibold text-emerald-700 shrink-0">{j.salaryRange}</span>
+                </button>
               ))}
             </div>
           )}
-
         </div>
 
-        {/* Footer */}
         <div className="pt-2 border-t border-slate-200 text-[10px] text-slate-400 flex justify-between">
           <span>Press <strong>ESC</strong> or click outside to close</span>
-          <span>ManageMax Solutions Index</span>
+          <span>ManageMax Index</span>
         </div>
-
       </div>
     </div>
   );

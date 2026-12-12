@@ -200,6 +200,117 @@ export const SAAS_PRODUCTS: SaaSProduct[] = [
         { col1: 'Workflow: SLA Escalate Alert', col2: 'Escalated ticket #402 to Department Lead', status: 'Notified' }
       ]
     }
+  },
+  {
+    id: 'texflow',
+    name: 'TexFlow Textile & Mill ERP',
+    tagline: 'End-to-End Yarn, Loom, Dyeing, Cutting & Garment Dispatch Management',
+    sector: 'Textiles & Manufacturing',
+    badge: 'Textile Industry ERP',
+    description: 'Built specifically for spinning mills, weaving units, dyeing houses, and apparel manufacturers. Track yarn lots, loom beam efficiency, shade matching QC, GSM wastage, and GST/export dispatch in real time.',
+    keyFeatures: [
+      'Yarn Inventory, Cone Weight & Loom Beam Allocation',
+      'Dyeing Batch Recipe Management & Shade Lot QC',
+      'Cut-to-Pack Garment Production & Piece-Rate Payroll',
+      'GSM Shrinkage & Fabric Wastage Analytics',
+      'Job-Work Challan, GST E-Invoicing & Export Packing Lists',
+      'Automated WhatsApp Buyer Order & Dispatch Status'
+    ],
+    impactStats: [
+      { label: 'Fabric Wastage Cut', value: '22%' },
+      { label: 'Loom Efficiency Gain', value: '+14%' },
+      { label: 'Lot Traceability', value: '100%' }
+    ],
+    targetAudience: 'Textile Mills, Dyeing & Processing Houses, Garment Exporters & Weaving Units',
+    dashboardPreview: {
+      title: 'TexFlow Mill & Production Control',
+      metrics: [
+        { label: 'Active Looms Running', value: '148 / 156', change: '94.8% efficiency' },
+        { label: 'Dye Lot Shade Pass Rate', value: '99.6%', change: 'Lab QC verified' },
+        { label: 'Yarn Stock On Floor', value: '42.4 Tons', change: '18 active batches' },
+        { label: 'Export Orders Dispatched', value: '28 Lots', change: 'Zero delay' }
+      ],
+      mockTable: [
+        { col1: 'Lot #TX-409 · Cotton 40s Combed', col2: 'Weaving Hall B · 12 Beams Active', status: 'Running' },
+        { col1: 'Dye Batch #DB-118 · Navy 04', col2: 'Spectrophotometer Delta-E: 0.42', status: 'QC Approved' },
+        { col1: 'Cutting Order #CO-882', col2: '3,400 pcs Polo Tee · Wastage 3.1%', status: 'Completed' },
+        { col1: 'Job Work Challan #JW-304', col2: 'Finishing Unit B -> Main Warehouse', status: 'In Transit' }
+      ]
+    }
+  },
+  {
+    id: 'visionguard',
+    name: 'VisionGuard AI Camera Intelligence',
+    tagline: 'Real-Time CCTV Activity Detection, Safety Alerts & Automated Shift Reports',
+    sector: 'AI Vision & Intelligence',
+    badge: 'Edge AI Vision',
+    description: 'Turn existing IP/CCTV cameras into intelligent operational sensors. VisionGuard AI detects human activity, PPE compliance, restricted-zone intrusion, floor bottlenecks, and compiles daily AI video summary reports.',
+    keyFeatures: [
+      'Real-Time Human Activity & Posture Recognition on CCTV',
+      'PPE Helmet, Vest & Restricted Hazard Zone Alerts',
+      'Automated Loitering, Intrusion & Crowd Density Triggers',
+      'Daily AI Video Event Logs & Visual Summary Digests',
+      'Works with Existing RTSP / ONVIF IP Cameras (Edge or Cloud)',
+      'Instant Snapshot & Clip Alerts on WhatsApp & Dashboard'
+    ],
+    impactStats: [
+      { label: 'Edge Inference Latency', value: '< 65ms' },
+      { label: 'Safety Incident Drop', value: '41%' },
+      { label: 'Manual CCTV Review Cut', value: '92%' }
+    ],
+    targetAudience: 'Factories, Textile Mills, School Campuses, Warehouses & Industrial Parks',
+    dashboardPreview: {
+      title: 'VisionGuard AI Camera & Activity Monitor',
+      metrics: [
+        { label: 'Active AI Camera Feeds', value: '64 Feeds', change: 'RTSP 1080p live' },
+        { label: 'Activities Classified Today', value: '18,920', change: '99.1% confidence' },
+        { label: 'Open Safety Alerts', value: '2 Active', change: 'WhatsApp notified' },
+        { label: 'Daily Summary Generated', value: '06:00 PM', change: '142 clips indexed' }
+      ],
+      mockTable: [
+        { col1: 'Cam #04 · Dyeing Floor Entry', col2: 'PPE Verification: 14/14 Staff Compliant', status: 'Normal' },
+        { col1: 'Cam #11 · Loading Bay', col2: 'Forklift + Pedestrian Proximity Detected', status: 'Alert Sent' },
+        { col1: 'Cam #02 · Main Campus Gate', col2: 'After-hours motion verified & logged', status: 'Indexed' },
+        { col1: 'AI Shift Summary Report', col2: '8-hour activity digest compiled (4 highlights)', status: 'Ready' }
+      ]
+    }
+  },
+  {
+    id: 'briefmind',
+    name: 'BriefMind AI Report Summary',
+    tagline: 'Automated Executive Summaries, Document OCR & Natural-Language Operational Insights',
+    sector: 'AI Vision & Intelligence',
+    badge: 'AI Intelligence',
+    description: 'Stop reading 40-page spreadsheets and raw camera logs. BriefMind AI connects to your ERP, CCTV alerts, and PDF invoices to deliver crisp daily AI report summaries and actionable KPI briefings.',
+    keyFeatures: [
+      'Automated Daily Shift, Sales & Production Report Summaries',
+      'Multi-Page PDF, Invoice & Ledger OCR Extraction (< 2s)',
+      'Cross-System Anomaly Highlighting (Revenue, Stock, Camera Events)',
+      'Natural-Language Q&A Over Company Operational Data',
+      'Scheduled Executive Briefings on WhatsApp & Email',
+      'Role-Based Data Access & Private VPC Deployment'
+    ],
+    impactStats: [
+      { label: 'Reporting Time Saved', value: '88%' },
+      { label: 'OCR Precision', value: '99.4%' },
+      { label: 'Summary Generation', value: '< 3 sec' }
+    ],
+    targetAudience: 'Founders, Plant Directors, School Principals, Finance & Operations Heads',
+    dashboardPreview: {
+      title: 'BriefMind AI Executive Intelligence',
+      metrics: [
+        { label: 'Reports Summarized Today', value: '312', change: '1,840 pages parsed' },
+        { label: 'Anomalies Flagged', value: '7 Items', change: 'Actionable bullets' },
+        { label: 'WhatsApp Digests Sent', value: '48 Leaders', change: '08:00 AM daily' },
+        { label: 'Query Response Time', value: '1.4 sec', change: 'Private LLM core' }
+      ],
+      mockTable: [
+        { col1: 'Daily Textile Mill Digest', col2: '148 looms · 3.1% wastage · 2 shade holds', status: 'Summarized' },
+        { col1: 'Campus Finance & Attendance Brief', col2: '98.3% attendance · $18.4k fee inflow', status: 'Delivered' },
+        { col1: 'VisionGuard 24h Safety Summary', col2: '142 events compressed to 3 key clips', status: 'Verified' },
+        { col1: 'Vendor GST Invoice Batch #91', col2: '42 PDFs extracted & matched to POs', status: 'Synced' }
+      ]
+    }
   }
 ];
 
@@ -238,7 +349,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'managed-it-saas',
     title: 'Managed SaaS & Institutional Software Solutions',
     shortDesc: 'Turnkey deployment and ongoing administrative management of EduPulse School ERP, CareMatrix, and LogiTrack.',
-    detailedDesc: 'We don\'t just license software; we provide end-to-end setup, data migration, staff training, and 24/7 dedicated system administration. Let XYZ handle the IT infrastructure so your institution can focus on core operations.',
+    detailedDesc: 'We don\'t just license software; we provide end-to-end setup, data migration, staff training, and 24/7 dedicated system administration. Let ManageMax handle the IT infrastructure so your institution can focus on core operations.',
     iconName: 'ServerHandshake',
     deliverables: [
       'Turnkey Onboarding & Legacy Data Migration',
@@ -268,7 +379,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'cloud-devops',
     title: 'Cloud Infrastructure, DevOps & Security',
     shortDesc: 'High-availability cloud hosting setup, CI/CD deployment pipelines, and ISO/HIPAA security hardening.',
-    detailedDesc: 'Ensure your critical business software never goes down during peak exam hours or holiday sale surges. XYZ builds auto-scaling cloud infrastructure on AWS and Google Cloud Platform with automated backups and robust security.',
+    detailedDesc: 'Ensure your critical business software never goes down during peak exam hours or holiday sale surges. ManageMax builds auto-scaling cloud infrastructure on AWS and Google Cloud Platform with automated backups and robust security.',
     iconName: 'CloudCog',
     deliverables: [
       'Auto-scaling Kubernetes / Serverless Container Deployment',
@@ -304,7 +415,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     sector: 'Education',
     summary: 'Replaced fragmented paper registers and manual fee collection with EduPulse ERP and automated WhatsApp parent alerts across 3 campuses.',
     challenge: 'St. Xavier\'s faced long parent queues during fee submission deadlines, delayed student absence reporting, and manual report card generation taking teachers over 3 weeks per semester.',
-    solutionProvided: 'XYZ deployed EduPulse ERP with RFID gate attendance, integrated payment gateways for online fee payments, and established an automated WhatsApp notification channel for parents.',
+    solutionProvided: 'ManageMax deployed EduPulse ERP with RFID gate attendance, integrated payment gateways for online fee payments, and established an automated WhatsApp notification channel for parents.',
     metrics: [
       { label: 'Parent Queue Time Saved', value: '82%' },
       { label: 'Fee Collection On-Time Rate', value: '94%' },
@@ -356,7 +467,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     techUsed: ['LogiTrack 360', 'Multi-store POS', 'WhatsApp API', 'Docker', 'Cloud Run'],
     testimonial: {
-      quote: 'XYZ Technologies solved our biggest nightmare—stock discrepancy. Now when a item is sold in Store #04, central inventory reflects it instantly. Buyers love the live WhatsApp tracking!',
+      quote: 'ManageMax solved our biggest nightmare—stock discrepancy. Now when an item is sold in Store #04, central inventory reflects it instantly. Buyers love the live WhatsApp tracking!',
       author: 'Sanjay Malhotra',
       role: 'Head of Supply Chain',
       organization: 'OmniExpress Retail'
@@ -378,12 +489,34 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     techUsed: ['Connect360 WhatsApp API', 'Gemini AI', 'Node.js', 'Express', 'Redis'],
     testimonial: {
-      quote: 'The WhatsApp bot built by XYZ Technologies handles thousands of daily customer inquiries effortlessly. Our human support team now focuses exclusively on complex loan underwriting.',
+      quote: 'The WhatsApp bot built by ManageMax handles thousands of daily customer inquiries effortlessly. Our human support team now focuses exclusively on complex loan underwriting.',
       author: 'Ananya Sharma',
       role: 'VP of Digital Transformation',
       organization: 'FinServe Financial'
     },
     featured: false
+  },
+  {
+    id: 'suraj-textiles',
+    title: 'Loom Efficiency, Dye-Lot QC & AI Safety Across 150+ Looms',
+    clientName: 'Suraj Weaving & Textile Mills',
+    sector: 'Retail & Logistics',
+    summary: 'Deployed TexFlow ERP and VisionGuard AI cameras to eliminate dye-lot mismatches, track yarn wastage, and generate automated daily shift summaries.',
+    challenge: 'Unmonitored yarn wastage, shade variations across dye batches, and manual shift reporting cost the mill hours of rework every week.',
+    solutionProvided: 'ManageMax rolled out TexFlow ERP for end-to-end batch traceability paired with VisionGuard AI camera alerts and BriefMind 8 AM shift digests.',
+    metrics: [
+      { label: 'Fabric Wastage Cut', value: '22%' },
+      { label: 'Loom Efficiency', value: '94.8%' },
+      { label: 'Shift Reporting Time', value: '< 1 min' }
+    ],
+    techUsed: ['TexFlow ERP', 'VisionGuard AI', 'BriefMind AI'],
+    testimonial: {
+      quote: 'TexFlow cut our fabric wastage by 22% in the first quarter, and VisionGuard sends our plant heads an automated daily summary every evening without manual spreadsheets.',
+      author: 'Rajeshwari Devi',
+      role: 'Managing Director',
+      organization: 'Suraj Textile Mills'
+    },
+    featured: true
   }
 ];
 
