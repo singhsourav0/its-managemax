@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "PGSSLMODE,MAIL_TO,SMTP_HOST,SMTP_PORT,SMTP_SECURE,MAIL_FROM_NAME,AUTO_REPLY,ALLOWED_ORIGINS,PGDATABASE,PGUSER"
+  SECRETS_SCAN_OMIT_PATHS = ".env.example,netlify/README.md"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
