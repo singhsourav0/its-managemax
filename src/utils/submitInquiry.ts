@@ -26,13 +26,14 @@ export async function submitToInbox(
       body: JSON.stringify({ subject, fields }),
     });
 
-    if (res.ok) {
+    const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+    if (res.ok && data?.ok === true) {
       return true;
     }
 
-    // If the site is still served from a static-only host without Netlify Functions (404/405),
-    // fall back to FormSubmit so inquiries aren't lost during hosting migration.
-    if (!customEndpoint && (res.status === 404 || res.status === 405)) {
+    // If the site is served from a static-only host without Netlify Functions (404/405),
+    // or Vite returned non-JSON HTML during dev without middleware, fall back cleanly.
+    if (!customEndpoint && (res.status === 404 || res.status === 405 || (res.ok && !data))) {
       const fallback = await fetch('https://formsubmit.co/ajax/info@managemax.in', {
         method: 'POST',
         headers: {

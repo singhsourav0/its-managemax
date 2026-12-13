@@ -34,23 +34,23 @@ function getPgPool() {
     pgPool = new Pool(
       connectionString
         ? {
-            connectionString,
-            max: 2,
-            idleTimeoutMillis: 10000,
-            connectionTimeoutMillis: 10000,
-            ssl,
-          }
+          connectionString,
+          max: 2,
+          idleTimeoutMillis: 10000,
+          connectionTimeoutMillis: 10000,
+          ssl,
+        }
         : {
-            host: pgHost,
-            port: Number(process.env.PGPORT || 5432),
-            database: pgDatabase,
-            user: pgUser,
-            password: pgPassword,
-            max: 2,
-            idleTimeoutMillis: 10000,
-            connectionTimeoutMillis: 10000,
-            ssl,
-          }
+          host: pgHost,
+          port: Number(process.env.PGPORT || 5432),
+          database: pgDatabase,
+          user: pgUser,
+          password: pgPassword,
+          max: 2,
+          idleTimeoutMillis: 10000,
+          connectionTimeoutMillis: 10000,
+          ssl,
+        }
     );
   }
   return pgPool;
@@ -114,33 +114,33 @@ function normalizeLead(fields, payloadSource) {
   ).trim();
   const contact = String(
     fields['Email / Phone'] ||
-      fields.Phone ||
-      fields.phone ||
-      fields.Email ||
-      fields.email ||
-      fields.contact ||
-      ''
+    fields.Phone ||
+    fields.phone ||
+    fields.Email ||
+    fields.email ||
+    fields.contact ||
+    ''
   ).trim();
   const explicitEmail = sanitizeHeader(fields.Email || fields.email || '');
   const email = EMAIL_REGEX.test(explicitEmail)
     ? explicitEmail
     : EMAIL_REGEX.test(contact)
-    ? contact
-    : '';
+      ? contact
+      : '';
   const explicitPhone = String(fields.Phone || fields.phone || '').trim();
   const phone = explicitPhone
     ? explicitPhone
     : !EMAIL_REGEX.test(contact) && (contact.match(/\d/g) || []).length >= 7
-    ? contact
-    : '';
+      ? contact
+      : '';
   const goal = String(
     fields.Goal ||
-      fields.goal ||
-      fields.Track ||
-      fields.track ||
-      fields.Message ||
-      fields.message ||
-      ''
+    fields.goal ||
+    fields.Track ||
+    fields.track ||
+    fields.Message ||
+    fields.message ||
+    ''
   ).trim();
   const source = String(
     fields.Source || fields.source || payloadSource || 'Website'
@@ -199,15 +199,14 @@ function buildInternalEmailHtml({ subject, fields, timestamp, visitorEmail, sour
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;border-collapse:collapse;">
           ${rowsHtml}
         </table>
-        ${
-          visitorEmail
-            ? `<p style="margin:18px 0 0;font-size:12px;color:#475569;">Tip: Hit <strong>Reply</strong> in your inbox to respond directly to <a href="mailto:${escapeHtml(
-                visitorEmail
-              )}" style="color:#F94D1E;text-decoration:none;font-weight:600;">${escapeHtml(
-                visitorEmail
-              )}</a>.</p>`
-            : ''
-        }
+        ${visitorEmail
+      ? `<p style="margin:18px 0 0;font-size:12px;color:#475569;">Tip: Hit <strong>Reply</strong> in your inbox to respond directly to <a href="mailto:${escapeHtml(
+        visitorEmail
+      )}" style="color:#F94D1E;text-decoration:none;font-weight:600;">${escapeHtml(
+        visitorEmail
+      )}</a>.</p>`
+      : ''
+    }
       </td>
     </tr>
     <tr>
