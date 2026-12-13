@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PageType } from '../types';
 import {
   ArrowRight,
@@ -174,6 +174,46 @@ export const IndustryDeckSection: React.FC<IndustryDeckSectionProps> = ({
   // Start near middle so cards fan cleanly left & right like 8am Showcase
   const [activeIdx, setActiveIdx] = useState<number>(5);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [hasDealt, setHasDealt] = useState<boolean>(false);
+  const [dealComplete, setDealComplete] = useState<boolean>(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || hasDealt) return;
+
+    const triggerDeal = () => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setHasDealt(true);
+        });
+      });
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      triggerDeal();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          triggerDeal();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasDealt]);
+
+  useEffect(() => {
+    if (!hasDealt || dealComplete) return;
+    const timer = window.setTimeout(() => setDealComplete(true), 1750);
+    return () => window.clearTimeout(timer);
+  }, [hasDealt, dealComplete]);
 
   const handlePrev = () => setActiveIdx((prev) => (prev > 0 ? prev - 1 : ARCH_CARDS.length - 1));
   const handleNext = () => setActiveIdx((prev) => (prev < ARCH_CARDS.length - 1 ? prev + 1 : 0));
@@ -183,6 +223,7 @@ export const IndustryDeckSection: React.FC<IndustryDeckSectionProps> = ({
   return (
     <section
       id="industry-deck-section"
+      ref={sectionRef}
       className="relative overflow-hidden py-10 sm:py-14 border-y border-slate-200/80"
       style={{
         background:
@@ -237,13 +278,18 @@ export const IndustryDeckSection: React.FC<IndustryDeckSectionProps> = ({
               style={{
                 background: card.gradient,
                 color: card.textColor,
-                transform: `translate3d(calc(${offset} * clamp(56px, 8.2vw, 118px)), ${archDropY}px, 0) rotate(${rotateDeg}deg) scale(${
-                  isCenter ? 1.03 : Math.max(0.88, 1 - absOffset * 0.022)
-                })`,
+                transform: hasDealt
+                  ? `translate3d(calc(${offset} * clamp(56px, 8.2vw, 118px)), ${archDropY}px, 0) rotate(${rotateDeg}deg) scale(${
+                      isCenter ? 1.03 : Math.max(0.88, 1 - absOffset * 0.022)
+                    })`
+                  : 'translate3d(-34vw, 24px, 0) rotate(-14deg) scale(0.86)',
                 zIndex: 30 - absOffset,
-                opacity: absOffset === 5 ? 0.65 : 1,
+                opacity: hasDealt ? (absOffset === 5 ? 0.65 : 1) : 0,
+                transitionDelay: !dealComplete ? `${(offset + 5) * 85}ms` : '0ms',
               }}
-              className={`group absolute top-4 sm:top-6 w-[205px] sm:w-[245px] h-[275px] sm:h-[320px] rounded-[22px] border border-white/60 shadow-[0_18px_42px_-12px_rgba(11,18,33,0.25)] p-5 flex flex-col justify-between overflow-hidden cursor-pointer transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-[1.02] ${
+              className={`group absolute top-4 sm:top-6 w-[205px] sm:w-[245px] h-[275px] sm:h-[320px] rounded-[22px] border border-white/60 shadow-[0_18px_42px_-12px_rgba(11,18,33,0.25)] p-5 flex flex-col justify-between overflow-hidden cursor-pointer transition-[transform,opacity] ${
+                dealComplete ? 'duration-500' : 'duration-[850ms]'
+              } ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-[1.02] ${
                 isCenter ? 'ring-2 ring-[#0B1221]/15' : ''
               }`}
             >

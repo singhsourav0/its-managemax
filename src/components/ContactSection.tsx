@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PageType } from '../types';
+import { submitToInbox } from '../utils/submitInquiry';
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,7 +28,9 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
   const [contact, setContact] = useState<string>('');
   const [goal, setGoal] = useState<string>('');
   const [stepError, setStepError] = useState<string>('');
+  const [submitting, setSubmitting] = useState<boolean>(false);
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const [emailDelivered, setEmailDelivered] = useState<boolean>(false);
 
   const progressPct = submitted ? 100 : step === 1 ? 50 : 100;
 
@@ -45,18 +48,28 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
     setStep(2);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!goal.trim()) {
       setStepError('Please share 1–2 lines about your goal or tap a quick option above.');
       return;
     }
     setStepError('');
+    setSubmitting(true);
+    const ok = await submitToInbox(`New Client Inquiry from Website: ${name.trim()}`, {
+      Name: name.trim(),
+      'Email / Phone': contact.trim(),
+      Goal: goal.trim(),
+      Source: 'Website (managemax.in/contact)',
+    });
+    setEmailDelivered(ok);
+    setSubmitting(false);
     setSubmitted(true);
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setEmailDelivered(false);
     setStep(1);
     setName('');
     setContact('');
@@ -131,10 +144,15 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
 
                 <div className="space-y-1.5">
                   <h2 className="text-2xl sm:text-3xl font-medium text-[#0B1221] tracking-[-0.025em]">
-                    Thank you, {name}
+                    {emailDelivered
+                      ? `We submitted your request, ${name}`
+                      : `Almost there, ${name}`}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                    Our Patna solutions team will contact you on <strong className="font-medium text-[#0B1221]">{contact}</strong> as soon as possible.
+                    {emailDelivered
+                      ? `Thank you — your name, contact details, and goal are with our team. We will contact you on `
+                      : `Automatic mail delivery hit a temporary snag. Tap WhatsApp or Email below to send it directly, and our team will reply on `}
+                    <strong className="font-medium text-[#0B1221]">{contact}</strong> as soon as possible.
                   </p>
                 </div>
 
@@ -149,7 +167,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                     <span>Message on WhatsApp</span>
                   </a>
                   <a
-                    href={`mailto:info@managemax.com?subject=${encodeURIComponent(
+                    href={`mailto:info@managemax.in?subject=${encodeURIComponent(
                       `ManageMax Inquiry from ${name}`
                     )}&body=${summaryMessage}`}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B1221] hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition-colors"
@@ -277,10 +295,11 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
 
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#F94D1E] hover:bg-[#E03D10] text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer shadow-sm"
+                    disabled={submitting}
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#F94D1E] hover:bg-[#E03D10] disabled:opacity-60 text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer shadow-sm"
                   >
                     <Send className="w-4 h-4" />
-                    <span>Submit Request</span>
+                    <span>{submitting ? 'Sending...' : 'Submit Request'}</span>
                   </button>
                 </div>
               </form>
@@ -302,11 +321,11 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
             <span>+91 9693149491</span>
           </a>
           <a
-            href="mailto:info@managemax.com"
+            href="mailto:info@managemax.in"
             className="inline-flex items-center gap-2 hover:text-[#F94D1E] transition-colors"
           >
             <Mail className="w-4 h-4 text-[#F94D1E]" />
-            <span>info@managemax.com</span>
+            <span>info@managemax.in</span>
           </a>
         </div>
       </div>

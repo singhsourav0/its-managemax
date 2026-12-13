@@ -5,13 +5,13 @@ export const COMPANY_INFO = {
   tagline: 'Engineering High-Impact Business Software & Automated Digital Workflows',
   shortDesc: 'ManageMax Solutions Pvt Ltd builds enterprise SaaS products (School ERP, Healthcare OS, Retail Logistics Hub) and custom digital solutions that simplify complex operational workflows for education, healthcare, retail, and enterprises worldwide.',
   stats: [
-    { label: 'Active Institutional Users', value: '1.2M+' },
-    { label: 'Enterprise Clients', value: '250+' },
+    { label: 'Active Institutional Users', value: '100K+' },
+    { label: 'Enterprise Clients', value: '95+' },
     { label: 'WhatsApp Messages Processed Daily', value: '4.8M+' },
-    { label: 'System Uptime SLA', value: '99.98%' },
+    { label: 'Client Retention Rate', value: '99.98%' },
   ],
   offices: [
-    { city: 'Headquarters', address: 'Patna, Bihar, India', phone: '+91 9693149491', email: 'info@managemax.com' },
+    { city: 'Headquarters', address: 'Patna, Bihar, India', phone: '+91 9693149491', email: 'info@managemax.in' },
   ],
 };
 

@@ -4,25 +4,18 @@ import {
   GraduationCap, 
   CheckCircle2, 
   MessageSquare, 
-  Zap, 
-  ShieldCheck, 
   Users, 
   CreditCard, 
   FileText, 
   Bus, 
-  BookOpen, 
   Clock, 
-  TrendingUp, 
-  ArrowRight, 
   PhoneCall, 
-  Calendar, 
   ChevronDown, 
   ChevronUp,
   Sparkles,
   Download,
   Send,
   AlertCircle,
-  BarChart3,
   UserCheck
 } from 'lucide-react';
 
@@ -139,7 +132,7 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
                   <span className="text-slate-500 text-[11px]">Schools Managed</span>
                 </div>
                 <div>
-                  <span className="text-2xl font-extrabold text-[#F94D1E] block">1.2M+</span>
+                  <span className="text-2xl font-extrabold text-[#F94D1E] block">100K+</span>
                   <span className="text-slate-500 text-[11px]">Students &amp; Parents</span>
                 </div>
                 <div>

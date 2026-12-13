@@ -113,7 +113,7 @@ const ABOUT_FAQS = [
   },
   {
     q: 'Where is ManageMax Solutions headquartered and who does it serve?',
-    a: 'ManageMax Solutions Pvt Ltd is headquartered in Patna, Bihar, India, and powers over 250 enterprise clients and 1.2 million+ active institutional users across K-12 campuses, textile mills, manufacturing plants, hospitals, diagnostic labs, and retail logistics fleets.',
+    a: 'ManageMax Solutions Pvt Ltd is headquartered in Patna, Bihar, India, and powers over 95 enterprise clients and 100K+ active institutional users across K-12 campuses, textile mills, manufacturing plants, hospitals, diagnostic labs, and retail logistics fleets.',
   },
   {
     q: 'How does VisionGuard AI camera intelligence integrate with existing CCTV?',
@@ -234,7 +234,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
                     Replacing Spreadsheets, Paper Registers, and Blind Spots with Clarity
                   </h2>
                   <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                    From K-12 campuses and textile spinning mills to industrial CCTV networks and hospital OPD counters, ManageMax software runs mission-critical workflows across 250+ organizations with a 99.98% uptime SLA.
+                    From K-12 campuses and textile spinning mills to industrial CCTV networks and hospital OPD counters, ManageMax software runs mission-critical workflows across 95+ organizations with a 99.98% client retention rate.
                   </p>
                 </div>
               </div>

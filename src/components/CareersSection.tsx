@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PageType } from '../types';
+import { submitToInbox } from '../utils/submitInquiry';
 import {
   ArrowRight,
   CheckCircle2,
@@ -38,11 +39,20 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onNavigate }) =>
   const [candidateName, setCandidateName] = useState('');
   const [candidateEmail, setCandidateEmail] = useState('');
   const [track, setTrack] = useState('Full-Stack & Domain ERPs');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleNotifySubmit = (e: React.FormEvent) => {
+  const handleNotifySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!candidateName.trim() || !candidateEmail.trim()) return;
+    setSubmitting(true);
+    await submitToInbox(`ManageMax Talent Waitlist: ${candidateName.trim()}`, {
+      Candidate: candidateName.trim(),
+      'Email / Phone': candidateEmail.trim(),
+      Track: track,
+      Source: 'managemax.in/careers',
+    });
+    setSubmitting(false);
     setSubmitted(true);
   };
 
@@ -92,11 +102,11 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onNavigate }) =>
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href="mailto:info@managemax.com?subject=Talent%20Pool%20Application%20-%20ManageMax"
+                href="mailto:info@managemax.in?subject=Talent%20Pool%20Application%20-%20ManageMax"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-medium text-white transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-[#F94D1E]" />
-                <span>info@managemax.com</span>
+                <span>info@managemax.in</span>
               </a>
               <a
                 href="https://wa.me/919693149491?text=Hi%20ManageMax%20Team%2C%20I%27d%20love%20to%20join%20your%20upcoming%20hiring%20talent%20pool."
@@ -118,8 +128,8 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onNavigate }) =>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   We&apos;ll notify you at <strong>{candidateEmail}</strong> as soon as roles in{' '}
                   <strong>{track}</strong> open up. You can also email your CV directly to{' '}
-                  <a href="mailto:info@managemax.com" className="text-[#F94D1E] font-medium hover:underline">
-                    info@managemax.com
+                  <a href="mailto:info@managemax.in" className="text-[#F94D1E] font-medium hover:underline">
+                    info@managemax.in
                   </a>
                   .
                 </p>
@@ -176,9 +186,10 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onNavigate }) =>
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-full bg-[#F94D1E] hover:bg-[#E03D10] text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+                  disabled={submitting}
+                  className="w-full py-3 rounded-full bg-[#F94D1E] hover:bg-[#E03D10] disabled:opacity-60 text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  <span>Notify Me When Roles Open</span>
+                  <span>{submitting ? 'Saving...' : 'Notify Me When Roles Open'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </form>

@@ -1,15 +1,16 @@
 # ManageMax Solutions Pvt Ltd
 
 > Official corporate portal: https://managemax.in
-> Headquarters: Patna, Bihar, India | Phone: +91 9693149491 | Email: info@managemax.com
+> Headquarters: Patna, Bihar, India | Phone: +91 9693149491 | Email: info@managemax.in
+> LinkedIn: https://www.linkedin.com/company/manage-max | Instagram: https://www.instagram.com/the_managemax/
 
 ManageMax Solutions Pvt Ltd builds enterprise SaaS platforms, AI computer vision software, automated executive report intelligence, and Official Meta WhatsApp Business API communication systems for schools, textile mills, factories, hospitals, retail chains, and SMEs.
 
 ## Key Scale Metrics
-- Active Institutional Users: 1.2M+
-- Enterprise Clients: 250+
+- Active Institutional Users: 100K+
+- Enterprise Clients: 95+
 - Daily WhatsApp Messages Processed: 4.8M+ (98% open rate)
-- Cloud Uptime SLA: 99.98%
+- Client Retention Rate: 99.98%
 
 ## Dedicated Company Pages
 - [About ManageMax](https://managemax.in/about-managemax): Full corporate profile, engineering pillars, product ecosystem, FAQs, and headquarters contact information.

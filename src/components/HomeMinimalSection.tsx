@@ -3,6 +3,7 @@ import { PageType } from '../types';
 import { CASE_STUDIES } from '../data/mockData';
 import { LazySection } from './LazySection';
 import { PartnerCtaCard } from './PartnerCtaCard';
+import { ScrollReveal } from './ScrollReveal';
 import edupulseHero from '../assets/images/edupulse_hero_1786479748518.jpg';
 import carematrixHero from '../assets/images/carematrix_hero_1786479761228.jpg';
 import logitrackHero from '../assets/images/logitrack_hero_1786479773473.jpg';
@@ -37,7 +38,7 @@ const KEY_ACHIEVEMENTS = [
   {
     title: '450+ Schools Running EduPulse ERP',
     tag: 'Education',
-    metric: '1.2M+ Students',
+    metric: '100K+ Students',
     img: edupulseHero,
     page: 'edupulse' as PageType,
   },
@@ -114,7 +115,7 @@ export const HomeMinimalSection: React.FC<HomeMinimalSectionProps> = ({
               <button
                 key={`${item.tag}-${idx}`}
                 onClick={() => onNavigate(item.page)}
-                className="group relative h-36 w-72 sm:w-80 shrink-0 overflow-hidden rounded-3xl border border-[#0B1221]/10 bg-white text-left mm-card-shadow cursor-pointer"
+                className="group relative h-36 w-72 sm:w-80 shrink-0 overflow-hidden rounded-xl border border-[#0B1221]/10 bg-white text-left mm-card-shadow cursor-pointer"
               >
                 <img
                   src={item.img}
@@ -153,14 +154,16 @@ export const HomeMinimalSection: React.FC<HomeMinimalSectionProps> = ({
       <LazySection minHeight="360px" rootMargin="360px 0px">
       <section className="mm-cv-auto py-10 sm:py-12 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-2.5">
-            <h2 className="text-3xl sm:text-4xl font-medium text-[#0B1221] tracking-[-0.03em] leading-[1.14]">
-              Services We Provide
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base">
-              Custom software engineering, AI vision systems, and enterprise automation tailored to how your team works.
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto space-y-2.5">
+              <h2 className="text-3xl sm:text-4xl font-medium text-[#0B1221] tracking-[-0.03em] leading-[1.14]">
+                Services We Provide
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base">
+                Custom software engineering, AI vision systems, and enterprise automation tailored to how your team works.
+              </p>
+            </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
@@ -170,20 +173,21 @@ export const HomeMinimalSection: React.FC<HomeMinimalSectionProps> = ({
               { icon: MessageSquare, title: 'WhatsApp Business API', desc: 'Official Meta Cloud API messaging, multi-agent support inboxes, and instant payment reminders.' },
               { icon: CloudCog, title: 'Cloud & Edge DevOps', desc: 'Scalable AWS/GCP deployments, on-premise edge GPU setups, and zero-downtime CI/CD.' },
               { icon: Lock, title: 'Cybersecurity & Architecture', desc: 'ISO 27001 controls, encrypted data pipelines, and role-based enterprise governance.' },
-            ].map(({ icon: Icon, title, desc }) => (
-              <div
-                key={title}
-                onClick={() => onNavigate('services')}
-                className="p-6 rounded-2xl bg-[#F8FAFC] hover:bg-white border border-slate-200 hover:border-[#F94D1E]/50 transition-colors space-y-3 cursor-pointer group"
-              >
-                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 group-hover:bg-[#FFF4F0] group-hover:border-[#FED7CA] flex items-center justify-center transition-colors">
-                  <Icon className="w-5 h-5 text-[#0B1221] group-hover:text-[#F94D1E] transition-colors" />
+            ].map(({ icon: Icon, title, desc }, idx) => (
+              <ScrollReveal key={title} delayMs={(idx % 3) * 55}>
+                <div
+                  onClick={() => onNavigate('services')}
+                  className="h-full p-6 rounded-2xl bg-[#F8FAFC] hover:bg-white border border-slate-200 hover:border-[#F94D1E]/50 transition-colors space-y-3 cursor-pointer group"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 group-hover:bg-[#FFF4F0] group-hover:border-[#FED7CA] flex items-center justify-center transition-colors">
+                    <Icon className="w-5 h-5 text-[#0B1221] group-hover:text-[#F94D1E] transition-colors" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#0B1221] group-hover:text-[#F94D1E] transition-colors">
+                    {title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">{desc}</p>
                 </div>
-                <h3 className="text-base font-bold text-[#0B1221] group-hover:text-[#F94D1E] transition-colors">
-                  {title}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{desc}</p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -199,7 +203,9 @@ export const HomeMinimalSection: React.FC<HomeMinimalSectionProps> = ({
       <LazySection minHeight="220px" rootMargin="340px 0px">
         <section className="mm-cv-auto py-8 sm:py-11 bg-white border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <PartnerCtaCard onNavigate={onNavigate} />
+            <ScrollReveal>
+              <PartnerCtaCard onNavigate={onNavigate} />
+            </ScrollReveal>
           </div>
         </section>
       </LazySection>
@@ -207,6 +213,7 @@ export const HomeMinimalSection: React.FC<HomeMinimalSectionProps> = ({
       {/* 5. Client Testimonials (LAST section above Footer) — Manual Left/Right Rounded Controls (Lazy Mounted) */}
       <LazySection minHeight="320px" rootMargin="320px 0px">
       <section className="mm-cv-auto py-10 sm:py-12 bg-white">
+        <ScrollReveal>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
@@ -269,6 +276,7 @@ export const HomeMinimalSection: React.FC<HomeMinimalSectionProps> = ({
             ))}
           </div>
         </div>
+        </ScrollReveal>
       </section>
       </LazySection>
     </div>

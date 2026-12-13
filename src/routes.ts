@@ -32,7 +32,7 @@ export const ROUTE_META: Record<PageType, RouteMeta> = {
     aliases: ['/about', '/about-us', '/company'],
     title: 'About ManageMax Solutions Pvt Ltd — Enterprise AI, ERPs & Company Profile',
     description:
-      'Complete company profile of ManageMax Solutions Pvt Ltd (managemax.in), headquartered in Patna, Bihar, India. Serving 250+ enterprise clients and 1.2M+ users with EduPulse ERP, TexFlow Textile ERP, VisionGuard AI Camera Vision, BriefMind AI Summaries, and Official Meta WhatsApp Business API.',
+      'Complete company profile of ManageMax Solutions Pvt Ltd (managemax.in), headquartered in Patna, Bihar, India. Serving 95+ enterprise clients and 100K+ users with EduPulse ERP, TexFlow Textile ERP, VisionGuard AI Camera Vision, BriefMind AI Summaries, and Official Meta WhatsApp Business API.',
     keywords:
       'About ManageMax Solutions Pvt Ltd, ManageMax company profile, ManageMax headquarters Patna Bihar, enterprise software company India, AI vision software company, Meta WhatsApp API partner India',
     breadcrumb: 'About ManageMax',
@@ -56,7 +56,7 @@ export const ROUTE_META: Record<PageType, RouteMeta> = {
     aliases: ['/jobs', '/hiring'],
     title: 'Careers at ManageMax Solutions Pvt Ltd — Upcoming Engineering & AI Roles',
     description:
-      'Careers at ManageMax Solutions Pvt Ltd (Patna, Bihar, India). Open positions are coming soon across full-stack TypeScript engineering, AI computer vision, and cloud architecture. Join our talent pool via info@managemax.com.',
+      'Careers at ManageMax Solutions Pvt Ltd (Patna, Bihar, India). Open positions are coming soon across full-stack TypeScript engineering, AI computer vision, and cloud architecture. Join our talent pool via info@managemax.in.',
     keywords:
       'ManageMax careers, software engineering jobs ManageMax, AI computer vision engineer Patna, full stack TypeScript careers',
     breadcrumb: 'Careers',
@@ -219,7 +219,7 @@ export const ROUTE_META: Record<PageType, RouteMeta> = {
     aliases: ['/contact-us', '/schedule-demo'],
     title: 'Contact ManageMax Solutions Pvt Ltd — Book a Demo or Architecture Review',
     description:
-      'Connect with ManageMax Solutions Pvt Ltd (+91 9693149491, info@managemax.com, Patna, Bihar, India) for enterprise demos of EduPulse, TexFlow, VisionGuard AI, BriefMind, and Connect360.',
+      'Connect with ManageMax Solutions Pvt Ltd (+91 9693149491, info@managemax.in, Patna, Bihar, India) for enterprise demos of EduPulse, TexFlow, VisionGuard AI, BriefMind, and Connect360.',
     keywords: 'Contact ManageMax, ManageMax phone number email, book ManageMax demo, software solutions inquiry',
     breadcrumb: 'Contact Us',
     schemaType: 'ContactPage',
@@ -289,8 +289,12 @@ export const applyRouteSeo = (page: PageType) => {
         alternateName: ['ManageMax', 'ManageMax Solutions', 'its-managemax'],
         url: `${SITE_ORIGIN}/`,
         logo: `${SITE_ORIGIN}/managemax-email-logo.png`,
-        email: 'info@managemax.com',
+        email: 'info@managemax.in',
         telephone: '+91-9693149491',
+        sameAs: [
+          'https://www.linkedin.com/company/manage-max',
+          'https://www.instagram.com/the_managemax/',
+        ],
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Patna',

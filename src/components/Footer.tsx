@@ -10,8 +10,7 @@ import {
   Phone,
   MapPin,
   Linkedin,
-  Twitter,
-  Github
+  Instagram
 } from 'lucide-react';
 
 interface FooterProps {
@@ -87,17 +86,32 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </p>
             <div className="flex items-center gap-2.5">
               {[
-                { Icon: Linkedin, label: 'LinkedIn' },
-                { Icon: Twitter, label: 'Twitter' },
-                { Icon: Github, label: 'GitHub' },
-              ].map(({ Icon, label }) => (
-                <button
+                {
+                  Icon: Linkedin,
+                  label: 'ManageMax on LinkedIn',
+                  href: 'https://www.linkedin.com/company/manage-max',
+                },
+                {
+                  Icon: Instagram,
+                  label: 'ManageMax on Instagram',
+                  href: 'https://www.instagram.com/the_managemax/',
+                },
+                {
+                  Icon: Mail,
+                  label: 'Email ManageMax',
+                  href: 'mailto:info@managemax.in',
+                },
+              ].map(({ Icon, label, href }) => (
+                <a
                   key={label}
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={label}
                   className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#F94D1E] border border-white/15 flex items-center justify-center text-slate-200 hover:text-white transition-colors cursor-pointer"
                 >
                   <Icon className="w-4 h-4" />
-                </button>
+                </a>
               ))}
             </div>
           </div>

@@ -103,16 +103,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="mt-16 md:mt-20 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-14 md:gap-20">
           <div className="text-center">
             <div className="text-3xl md:text-4xl lg:text-5xl font-semibold text-[#0B1221] tracking-tight">
-              250<span className="text-[#F94D1E]">+</span>
+              95<span className="text-[#F94D1E]">+</span>
             </div>
             <div className="text-sm md:text-base text-slate-600 mt-1.5">
-              Enterprise Deployments
+              Enterprise Clients
             </div>
           </div>
 
           <div className="text-center">
             <div className="text-3xl md:text-4xl lg:text-5xl font-semibold text-[#0B1221] tracking-tight">
-              1.2M<span className="text-[#F94D1E]">+</span>
+              100K<span className="text-[#F94D1E]">+</span>
             </div>
             <div className="text-sm md:text-base text-slate-600 mt-1.5">
               Active Platform Users
@@ -124,7 +124,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               99.98<span className="text-[#F94D1E]">%</span>
             </div>
             <div className="text-sm md:text-base text-slate-600 mt-1.5">
-              Production Uptime SLA
+              Client Retention Rate
             </div>
           </div>
         </div>
