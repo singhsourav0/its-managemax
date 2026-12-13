@@ -5,12 +5,15 @@ import { pathToFileURL } from 'url';
 import { defineConfig, loadEnv, Plugin } from 'vite';
 
 /** Runs Netlify Functions locally inside Vite dev server (`npm run dev`) using `.env`. */
-function localNetlifyMailMiddleware(env: Record<string, string>): Plugin {
+function localNetlifyMailMiddleware(mode: string): Plugin {
   return {
     name: 'local-netlify-mail-middleware',
     configureServer(server) {
-      Object.assign(process.env, env);
+      Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
       server.middlewares.use('/.netlify/functions/send-mail', async (req, res) => {
+        if (!process.env.SMTP_PASS || !process.env.PGPASSWORD) {
+          Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
+        }
         const chunks: Buffer[] = [];
         for await (const chunk of req) {
           chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
@@ -51,10 +54,9 @@ function localNetlifyMailMiddleware(env: Record<string, string>): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '');
   return {
     base: '/',
-    plugins: [react(), tailwindcss(), localNetlifyMailMiddleware(env)],
+    plugins: [react(), tailwindcss(), localNetlifyMailMiddleware(mode)],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
