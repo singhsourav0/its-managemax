@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { PageType } from '../types';
+import { pageToPath } from '../routes';
 import { ManageMaxLogo } from './ManageMaxLogo';
 import {
   Menu,
@@ -53,6 +54,13 @@ export const Navbar: React.FC<NavbarProps> = ({
     setActiveDropdown(null);
   };
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, page: PageType) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      handleNavClick(page);
+    }
+  };
+
   const isCompanyActive = ['about', 'careers', 'portfolio'].includes(currentPage);
   const isPlatformActive = ['products', 'edupulse', 'carematrix', 'logitrack', 'connect360', 'workflowautomate'].includes(currentPage);
   const isSolutionActive = ['solutions', 'solutions-education', 'solutions-healthcare', 'solutions-retail', 'solutions-sme'].includes(currentPage);
@@ -73,14 +81,15 @@ export const Navbar: React.FC<NavbarProps> = ({
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between h-16 sm:h-[4.25rem]">
           {/* Brand Logo */}
-          <button
-            onClick={() => handleNavClick('home')}
+          <a
+            href={pageToPath('home')}
+            onClick={(e) => handleLinkClick(e, 'home')}
             className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F94D1E] rounded-lg cursor-pointer py-1"
             id="navbar-brand-button"
             aria-label="ManageMax Home"
           >
             <ManageMaxLogo size="md" />
-          </button>
+          </a>
 
           {/* Desktop Navigation (Right-aligned StackMentalist rhythm) */}
           <nav className="hidden lg:flex items-center gap-7 xl:gap-8" aria-label="Main navigation">
@@ -90,8 +99,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               onMouseEnter={() => setActiveDropdown('company')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button
-                onClick={() => handleNavClick('about')}
+              <a
+                href={pageToPath('about')}
+                onClick={(e) => handleLinkClick(e, 'about')}
                 aria-expanded={activeDropdown === 'company'}
                 className={`py-2 text-sm font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
                   isCompanyActive || activeDropdown === 'company'
@@ -101,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <span>Company</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'company' ? 'rotate-180' : ''}`} />
-              </button>
+              </a>
 
               {activeDropdown === 'company' && (
                 <div className="absolute top-full left-0 pt-2 w-56 z-50">
@@ -111,14 +121,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                       { page: 'portfolio' as PageType, icon: Award, label: 'Key Achievements' },
                       { page: 'careers' as PageType, icon: Users, label: 'Careers' },
                     ].map(({ page, icon: Icon, label }) => (
-                      <button
+                      <a
                         key={page}
-                        onClick={() => handleNavClick(page)}
+                        href={pageToPath(page)}
+                        onClick={(e) => handleLinkClick(e, page)}
                         className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#FFF4F0] text-left text-xs font-medium text-[#0B1221] hover:text-[#F94D1E] transition-colors cursor-pointer"
                       >
                         <Icon className="w-3.5 h-3.5 text-slate-400" />
                         <span>{label}</span>
-                      </button>
+                      </a>
                     ))}
                   </div>
                 </div>
@@ -131,8 +142,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               onMouseEnter={() => setActiveDropdown('platform')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button
-                onClick={() => handleNavClick('products')}
+              <a
+                href={pageToPath('products')}
+                onClick={(e) => handleLinkClick(e, 'products')}
                 aria-expanded={activeDropdown === 'platform'}
                 className={`py-2 text-sm font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
                   isPlatformActive || activeDropdown === 'platform'
@@ -142,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <span>Platform</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'platform' ? 'rotate-180' : ''}`} />
-              </button>
+              </a>
 
               {activeDropdown === 'platform' && (
                 <div className="absolute top-full left-0 pt-2 w-72 z-50">
@@ -154,23 +166,25 @@ export const Navbar: React.FC<NavbarProps> = ({
                       { page: 'connect360' as PageType, icon: MessageSquare, label: 'Connect360 WhatsApp API' },
                       { page: 'workflowautomate' as PageType, icon: Zap, label: 'WorkflowAutomate AI' },
                     ].map(({ page, icon: Icon, label }) => (
-                      <button
+                      <a
                         key={page}
-                        onClick={() => handleNavClick(page)}
+                        href={pageToPath(page)}
+                        onClick={(e) => handleLinkClick(e, page)}
                         className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#FFF4F0] text-left text-xs font-medium text-[#0B1221] hover:text-[#F94D1E] transition-colors cursor-pointer"
                       >
                         <Icon className="w-3.5 h-3.5 text-slate-400" />
                         <span>{label}</span>
-                      </button>
+                      </a>
                     ))}
                     <div className="pt-1 border-t border-slate-100">
-                      <button
-                        onClick={() => handleNavClick('products')}
+                      <a
+                        href={pageToPath('products')}
+                        onClick={(e) => handleLinkClick(e, 'products')}
                         className="w-full py-2 rounded-lg bg-[#0B1221] hover:bg-[#F94D1E] text-white text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer"
                       >
                         <span>View All Platforms</span>
                         <ChevronRight className="w-3.5 h-3.5" />
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -178,8 +192,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Services */}
-            <button
-              onClick={() => handleNavClick('services')}
+            <a
+              href={pageToPath('services')}
+              onClick={(e) => handleLinkClick(e, 'services')}
               className={`py-2 text-sm font-medium transition-colors cursor-pointer ${
                 currentPage === 'services'
                   ? 'text-[#F94D1E]'
@@ -187,7 +202,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Services
-            </button>
+            </a>
 
             {/* Solutions Dropdown */}
             <div
@@ -195,8 +210,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               onMouseEnter={() => setActiveDropdown('solutions')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button
-                onClick={() => handleNavClick('solutions')}
+              <a
+                href={pageToPath('solutions')}
+                onClick={(e) => handleLinkClick(e, 'solutions')}
                 aria-expanded={activeDropdown === 'solutions'}
                 className={`py-2 text-sm font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
                   isSolutionActive || activeDropdown === 'solutions'
@@ -206,7 +222,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <span>Solutions</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'solutions' ? 'rotate-180' : ''}`} />
-              </button>
+              </a>
 
               {activeDropdown === 'solutions' && (
                 <div className="absolute top-full left-0 pt-2 w-64 z-50">
@@ -218,13 +234,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                       { page: 'solutions-retail' as PageType, label: 'Textiles & Supply Chain' },
                       { page: 'solutions-sme' as PageType, label: 'AI Vision & Automation' },
                     ].map(({ page, label }) => (
-                      <button
+                      <a
                         key={page}
-                        onClick={() => handleNavClick(page)}
-                        className="w-full px-3 py-2 rounded-lg hover:bg-[#FFF4F0] text-left text-xs font-medium text-[#0B1221] hover:text-[#F94D1E] transition-colors cursor-pointer"
+                        href={pageToPath(page)}
+                        onClick={(e) => handleLinkClick(e, page)}
+                        className="block w-full px-3 py-2 rounded-lg hover:bg-[#FFF4F0] text-left text-xs font-medium text-[#0B1221] hover:text-[#F94D1E] transition-colors cursor-pointer"
                       >
                         {label}
-                      </button>
+                      </a>
                     ))}
                   </div>
                 </div>
@@ -232,8 +249,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Contact Us */}
-            <button
-              onClick={() => handleNavClick('contact')}
+            <a
+              href={pageToPath('contact')}
+              onClick={(e) => handleLinkClick(e, 'contact')}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                 currentPage === 'contact'
                   ? 'bg-[#F94D1E] text-white'
@@ -241,7 +259,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Contact Us
-            </button>
+            </a>
           </nav>
 
           {/* Mobile Hamburger */}
@@ -269,13 +287,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               { label: 'CareMatrix OS', page: 'carematrix' as PageType },
               { label: 'LogiTrack 360', page: 'logitrack' as PageType },
               { label: 'Achievements', page: 'portfolio' as PageType },
-              { label: 'About Us', page: 'about' as PageType },
+              { label: 'About ManageMax', page: 'about' as PageType },
               { label: 'Careers', page: 'careers' as PageType },
               { label: 'Contact Us', page: 'contact' as PageType },
             ].map((item) => (
-              <button
+              <a
                 key={item.page}
-                onClick={() => handleNavClick(item.page)}
+                href={pageToPath(item.page)}
+                onClick={(e) => handleLinkClick(e, item.page)}
                 className={`px-3 py-2.5 rounded-xl text-left text-xs font-semibold transition-colors cursor-pointer ${
                   currentPage === item.page
                     ? 'bg-[#FFF4F0] text-[#F94D1E] border border-[#FED7CA]'
@@ -283,7 +302,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             ))}
           </div>
 

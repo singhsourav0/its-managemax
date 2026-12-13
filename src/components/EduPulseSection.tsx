@@ -70,10 +70,10 @@ export const EduPulseSection: React.FC<EduPulseSectionProps> = ({ onNavigate }) 
   ];
 
   return (
-    <div id="edupulse-product-page" className="bg-white text-[#0B1221] min-h-screen pb-20">
+    <div id="edupulse-product-page" className="bg-white text-[#0B1221] min-h-screen pb-12">
       
       {/* Product Hero Banner */}
-      <section className="relative bg-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200 overflow-hidden">
+      <section className="relative bg-white py-9 sm:py-11 px-4 sm:px-6 lg:px-8 border-b border-slate-200 overflow-hidden">
         <div className="absolute inset-0 mm-grid-bg pointer-events-none opacity-60" />
 
         <div className="max-w-7xl mx-auto space-y-8 relative z-10">

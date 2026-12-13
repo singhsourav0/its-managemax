@@ -95,7 +95,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
   };
 
   return (
-    <section id="saas-products-section" className="py-14 sm:py-16 bg-white text-[#0B1221] min-h-screen">
+    <section id="saas-products-section" className="py-10 sm:py-12 bg-white text-[#0B1221] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">

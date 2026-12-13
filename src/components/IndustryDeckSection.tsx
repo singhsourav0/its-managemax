@@ -183,7 +183,7 @@ export const IndustryDeckSection: React.FC<IndustryDeckSectionProps> = ({
   return (
     <section
       id="industry-deck-section"
-      className="relative overflow-hidden py-16 sm:py-24 border-y border-slate-200/80"
+      className="relative overflow-hidden py-10 sm:py-14 border-y border-slate-200/80"
       style={{
         background:
           'radial-gradient(ellipse 80% 60% at 50% 45%, #F2EEFF 0%, #FAF8FF 48%, #FFFFFF 100%)',
@@ -195,7 +195,7 @@ export const IndustryDeckSection: React.FC<IndustryDeckSectionProps> = ({
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F94D1E] block">
             {eyebrow}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0B1221] tracking-[-0.03em] leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-medium text-[#0B1221] tracking-[-0.03em] leading-[1.14]">
             {headline}
           </h2>
           <p className="text-slate-600 text-sm sm:text-base">{subtitle}</p>

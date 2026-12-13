@@ -12,7 +12,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="hero-section"
-      className="relative w-full min-h-[88vh] flex flex-col items-center justify-center bg-white text-[#0B1221] overflow-hidden px-4 sm:px-6 pt-12 pb-20 border-b border-slate-200/80"
+      className="relative w-full min-h-[76vh] flex flex-col items-center justify-center bg-white text-[#0B1221] overflow-hidden px-4 sm:px-6 pt-10 pb-12 border-b border-slate-200/80"
     >
       {/* Active smooth GPU-composited logo color gradient waves (no filter:blur lag) */}
       <div

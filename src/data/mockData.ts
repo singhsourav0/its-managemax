@@ -11,7 +11,7 @@ export const COMPANY_INFO = {
     { label: 'System Uptime SLA', value: '99.98%' },
   ],
   offices: [
-    { city: 'Headquarters', address: 'Banka, Bihar, India', phone: '+91 6205208204', email: 'info@managemax.com' },
+    { city: 'Headquarters', address: 'Patna, Bihar, India', phone: '+91 6205208204', email: 'info@managemax.com' },
   ],
 };
 

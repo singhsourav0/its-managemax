@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
+}
+
 @layer base {
   :root {
     --mm-navy: #0B1221;
@@ -14,20 +21,28 @@
   html {
     background-color: #FFFFFF;
     color: #0B1221;
+    font-family: var(--font-sans);
     scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
     overflow-anchor: none;
   }
 
+  body, button, input, select, textarea {
+    font-family: var(--font-sans);
+  }
+
   body {
     background-color: #FFFFFF;
     color: #0B1221;
-    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     overflow-x: clip;
     overflow-anchor: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
   }
 }
 

@@ -1,276 +1,313 @@
 import React, { useState } from 'react';
 import { PageType } from '../types';
-import { Send, CheckCircle2, MessageSquare, Calendar, ArrowRight } from 'lucide-react';
-
-const FORMSPREE_ID = 'YOUR_FORMSPREE_ID';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  Send
+} from 'lucide-react';
 
 interface ContactSectionProps {
   onNavigate: (page: PageType) => void;
 }
 
-export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) => {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [company, setCompany] = useState('');
-  const [interest, setInterest] = useState('EduPulse School ERP');
-  const [message, setMessage] = useState('');
+const QUICK_GOALS = [
+  'Book a 15-min live demo',
+  'Request pricing & proposal',
+  'Custom software or AI vision',
+];
 
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState('');
+export const ContactSection: React.FC<ContactSectionProps> = () => {
+  const [step, setStep] = useState<1 | 2>(1);
+  const [name, setName] = useState<string>('');
+  const [contact, setContact] = useState<string>('');
+  const [goal, setGoal] = useState<string>('');
+  const [stepError, setStepError] = useState<string>('');
+  const [submitted, setSubmitted] = useState<boolean>(false);
 
-  const [selectedMeetingDate, setSelectedMeetingDate] = useState('2026-08-15');
-  const [selectedMeetingTime, setSelectedMeetingTime] = useState('11:00 AM IST');
-  const [meetingBooked, setMeetingBooked] = useState(false);
+  const progressPct = submitted ? 100 : step === 1 ? 50 : 100;
 
-  const handleSubmitInquiry = async (e: React.FormEvent) => {
+  const handleStep1Next = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    setSubmitError('');
-    try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email, phone, company, interest, message }),
-      });
-      if (res.ok) {
-        setSubmitted(true);
-        setName('');
-        setEmail('');
-        setPhone('');
-        setCompany('');
-        setMessage('');
-        setInterest('EduPulse School ERP');
-      } else {
-        setSubmitError('Submission failed. Please email us directly at info@managemax.com');
-      }
-    } catch {
-      setSubmitError('Network error. Please email us directly at info@managemax.com');
-    } finally {
-      setSubmitting(false);
+    if (!name.trim()) {
+      setStepError('Please enter your name.');
+      return;
     }
+    if (!contact.trim()) {
+      setStepError('Please enter your email or phone number.');
+      return;
+    }
+    setStepError('');
+    setStep(2);
   };
 
-  const handleBookMeeting = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setMeetingBooked(true);
+    if (!goal.trim()) {
+      setStepError('Please share 1–2 lines about your goal or tap a quick option above.');
+      return;
+    }
+    setStepError('');
+    setSubmitted(true);
   };
+
+  const handleReset = () => {
+    setSubmitted(false);
+    setStep(1);
+    setName('');
+    setContact('');
+    setGoal('');
+    setStepError('');
+  };
+
+  const summaryMessage = encodeURIComponent(
+    `Hello ManageMax Team,\n\nName: ${name || '-'}\nPhone / Email: ${
+      contact || '-'
+    }\nGoal: ${goal || '-'}`
+  );
 
   return (
-    <section id="contact-section" className="py-14 sm:py-16 bg-white text-[#0B1221] min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="inline-block text-[#F94D1E] text-xs font-semibold uppercase tracking-wider bg-[#FFF4F0] border border-[#FED7CA] px-3 py-1 rounded-full">
-            Contact &amp; Consultation
+    <section
+      id="contact-section"
+      className="relative overflow-hidden py-10 sm:py-12 bg-white text-[#0B1221] min-h-[78vh]"
+    >
+      {/* Subtle warm radial wash */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 75% 55% at 50% 0%, rgba(255, 244, 240, 0.72) 0%, transparent 72%)',
+        }}
+      />
+
+      <div className="relative max-w-2xl mx-auto px-4 sm:px-6 space-y-7">
+        {/* Clean Editorial Header */}
+        <header className="text-center space-y-2.5">
+          <span className="inline-block text-[#F94D1E] text-xs font-semibold uppercase tracking-widest bg-[#FFF4F0] border border-[#FED7CA] px-3.5 py-1 rounded-full">
+            Get in Touch
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1221] tracking-tight">
-            Connect with ManageMax Solutions Leads
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base">
-            Request a dedicated product RFP, schedule an architectural discovery call, or explore custom SaaS licensing for your organization.
+          <h1 className="text-3xl sm:text-5xl font-medium text-[#0B1221] tracking-[-0.03em] leading-[1.12]">
+            Let&apos;s connect in{' '}
+            <span className="bg-gradient-to-r from-[#F94D1E] to-[#C81E1E] bg-clip-text text-transparent">
+              seconds
+            </span>
+          </h1>
+          <p className="text-slate-600 text-xs sm:text-sm max-w-md mx-auto">
+            Share your name, email or phone, and 1–2 lines about your goal — our team will contact you as soon as possible.
           </p>
-        </div>
+        </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 space-y-6">
-            <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
-              <div>
-                <h3 className="text-lg font-bold text-[#0B1221]">Project Inquiry &amp; RFP Request</h3>
-                <p className="text-xs text-slate-500">Our solutions architects respond within 2 business hours.</p>
+        {/* Simple & High-Converting 2-Step Card */}
+        <div className="rounded-[2rem] bg-white border border-slate-200/90 shadow-[0_24px_70px_-28px_rgba(11,18,33,0.16)] overflow-hidden">
+          {!submitted && (
+            <div className="px-6 sm:px-8 pt-6 pb-4 border-b border-slate-100 space-y-3">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-[#0B1221]">
+                  Step 0{step} <span className="text-slate-400 font-normal">/ 02</span>
+                </span>
+                <span className="text-slate-500">
+                  {step === 1 ? 'Your contact details' : 'Your 1–2 line goal'}
+                </span>
               </div>
-              <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-1 rounded border border-emerald-200 font-semibold">
-                2hr SLA
-              </span>
+              <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#F94D1E] to-[#FF7847] transition-[width] duration-300"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
             </div>
+          )}
 
+          <div className="p-6 sm:p-8">
             {submitted ? (
-              <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
-                <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h4 className="text-xl font-bold text-[#0B1221]">Inquiry Submitted!</h4>
-                <p className="text-xs text-emerald-800">
-                  Thank you! A ManageMax Solutions consultant will contact you within 2 business hours.
-                </p>
+              <div className="py-5 text-center space-y-5">
+                <div className="w-14 h-14 rounded-2xl bg-[#FFF4F0] border border-[#FED7CA] text-[#F94D1E] flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-7 h-7" />
+                </div>
+
+                <div className="space-y-1.5">
+                  <h2 className="text-2xl sm:text-3xl font-medium text-[#0B1221] tracking-[-0.025em]">
+                    Thank you, {name}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                    Our Patna solutions team will contact you on <strong className="font-medium text-[#0B1221]">{contact}</strong> as soon as possible.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  <a
+                    href={`https://wa.me/916205208204?text=${summaryMessage}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F94D1E] hover:bg-[#E03D10] text-white text-xs sm:text-sm font-medium transition-colors"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Message on WhatsApp</span>
+                  </a>
+                  <a
+                    href={`mailto:info@managemax.com?subject=${encodeURIComponent(
+                      `ManageMax Inquiry from ${name}`
+                    )}&body=${summaryMessage}`}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B1221] hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Send via Email</span>
+                  </a>
+                </div>
+
                 <button
-                  onClick={() => setSubmitted(false)}
-                  className="px-4 py-2 rounded-lg bg-white text-[#0B1221] text-xs font-semibold hover:bg-slate-100 border border-slate-200 cursor-pointer"
+                  type="button"
+                  onClick={handleReset}
+                  className="text-xs font-medium text-slate-500 hover:text-[#0B1221] underline cursor-pointer pt-1"
                 >
-                  Submit Another Inquiry
+                  Submit another request
                 </button>
               </div>
-            ) : (
-              <form onSubmit={handleSubmitInquiry} className="space-y-4 text-xs">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ) : step === 1 ? (
+              <form onSubmit={handleStep1Next} className="space-y-5">
+                <div className="space-y-4">
                   <div>
-                    <label className="text-[#0B1221] font-medium block mb-1">Your Name *</label>
+                    <label className="text-xs font-medium text-[#0B1221] block mb-1.5">
+                      Your Name *
+                    </label>
                     <input
                       type="text"
-                      required
+                      autoFocus
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Dr. Robert Vance"
-                      className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-[#0B1221] focus:outline-none focus:border-[#F94D1E]"
+                      placeholder="e.g. Aarav Singh"
+                      className="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#F94D1E] rounded-2xl px-4 py-3 text-sm text-[#0B1221] focus:outline-none transition-colors"
                     />
                   </div>
+
                   <div>
-                    <label className="text-[#0B1221] font-medium block mb-1">Institution / Work Email *</label>
+                    <label className="text-xs font-medium text-[#0B1221] block mb-1.5">
+                      Email or Phone Number *
+                    </label>
                     <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="name@institution.com"
-                      className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-[#0B1221] focus:outline-none focus:border-[#F94D1E]"
+                      type="text"
+                      value={contact}
+                      onChange={(e) => setContact(e.target.value)}
+                      placeholder="e.g. +91 98765 43210 or name@company.com"
+                      className="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#F94D1E] rounded-2xl px-4 py-3 text-sm text-[#0B1221] focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="text-[#0B1221] font-medium block mb-1">Phone Number</label>
-                    <input
-                      type="text"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+91 98765 43210"
-                      className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-[#0B1221] focus:outline-none focus:border-[#F94D1E]"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[#0B1221] font-medium block mb-1">Organization Name</label>
-                    <input
-                      type="text"
-                      value={company}
-                      onChange={(e) => setCompany(e.target.value)}
-                      placeholder="e.g. Apex Hospital / St. Xavier Academy"
-                      className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-[#0B1221] focus:outline-none focus:border-[#F94D1E]"
-                    />
-                  </div>
-                </div>
+                {stepError && (
+                  <p className="text-xs text-[#F94D1E] font-medium">{stepError}</p>
+                )}
 
-                <div>
-                  <label className="text-[#0B1221] font-medium block mb-1">Primary Product Interest</label>
-                  <select
-                    value={interest}
-                    onChange={(e) => setInterest(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-[#0B1221] focus:outline-none focus:border-[#F94D1E]"
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-[11px] text-slate-500">Takes under 15 seconds</span>
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#0B1221] hover:bg-[#F94D1E] text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer"
                   >
-                    <option value="EduPulse School ERP">EduPulse School ERP (Education)</option>
-                    <option value="CareMatrix Health OS">CareMatrix Health OS (Healthcare)</option>
-                    <option value="LogiTrack & Retail 360">LogiTrack &amp; Retail 360 (Retail Logistics)</option>
-                    <option value="Connect360 WhatsApp Business API">Connect360 WhatsApp Business API</option>
-                    <option value="Custom Enterprise Software">Custom Enterprise Software Engineering</option>
-                    <option value="General SLA Inquiry">General SLA &amp; Support Inquiry</option>
-                  </select>
+                    <span>Next</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="space-y-1">
+                  <span className="inline-block text-[11px] font-medium text-[#0B1221] bg-[#F8FAFC] border border-slate-200 px-3 py-0.5 rounded-full">
+                    {name} · {contact}
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-medium text-[#0B1221] tracking-tight pt-1">
+                    What would you like us to help with?
+                  </h2>
                 </div>
 
-                <div>
-                  <label className="text-[#0B1221] font-medium block mb-1">Project Details &amp; Scope *</label>
+                <div className="space-y-3">
+                  <div className="flex flex-wrap gap-2">
+                    {QUICK_GOALS.map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => {
+                          setGoal(preset);
+                          setStepError('');
+                        }}
+                        className={`px-3 py-1.5 rounded-full text-xs border transition-colors cursor-pointer ${
+                          goal === preset
+                            ? 'bg-[#FFF4F0] border-[#F94D1E] text-[#F94D1E] font-medium'
+                            : 'bg-[#F8FAFC] border-slate-200 text-slate-600 hover:border-slate-300'
+                        }`}
+                      >
+                        {preset}
+                      </button>
+                    ))}
+                  </div>
+
                   <textarea
-                    rows={4}
-                    required
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Describe your current software challenges, scale, or target timeline..."
-                    className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-[#0B1221] placeholder-slate-400 focus:outline-none focus:border-[#F94D1E]"
+                    rows={2}
+                    autoFocus
+                    value={goal}
+                    onChange={(e) => {
+                      setGoal(e.target.value);
+                      if (stepError) setStepError('');
+                    }}
+                    placeholder="Write 1–2 lines about your goal (our team will contact you as soon as possible)..."
+                    className="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#F94D1E] rounded-2xl px-4 py-3 text-sm text-[#0B1221] placeholder-slate-400 focus:outline-none transition-colors"
                   />
                 </div>
 
-                {submitError && (
-                  <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5">{submitError}</p>
+                {stepError && (
+                  <p className="text-xs text-[#F94D1E] font-medium">{stepError}</p>
                 )}
 
-                <div className="pt-2 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-500">SSL Encrypted · Privacy Guaranteed</span>
+                <div className="flex items-center justify-between pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStepError('');
+                      setStep(1);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    <span>Back</span>
+                  </button>
+
                   <button
                     type="submit"
-                    disabled={submitting}
-                    className="px-6 py-3 rounded-xl bg-[#F94D1E] hover:bg-[#E03D10] text-white font-semibold text-xs transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#F94D1E] hover:bg-[#E03D10] text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer shadow-sm"
                   >
                     <Send className="w-4 h-4" />
-                    <span>{submitting ? 'Sending...' : 'Submit Official Inquiry'}</span>
+                    <span>Submit Request</span>
                   </button>
                 </div>
               </form>
             )}
           </div>
+        </div>
 
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white border border-emerald-200 rounded-2xl p-5 space-y-3 mm-card-shadow">
-              <div className="flex items-center gap-2">
-                <MessageSquare className="w-5 h-5 text-emerald-600" />
-                <h4 className="text-sm font-bold text-[#0B1221]">Instant WhatsApp Business Connect</h4>
-              </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Need urgent technical assistance or a live demo walkthrough? Test our Connect360 WhatsApp sandbox right now.
-              </p>
-              <button
-                onClick={() => onNavigate('whatsapp')}
-                className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Launch WhatsApp Sandbox</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 mm-card-shadow">
-              <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-                <Calendar className="w-5 h-5 text-[#F94D1E]" />
-                <h4 className="text-sm font-bold text-[#0B1221]">Schedule 1-on-1 Architect Session</h4>
-              </div>
-
-              {meetingBooked ? (
-                <div className="p-4 rounded-xl bg-[#FFF4F0] border border-[#FED7CA] text-center space-y-2">
-                  <CheckCircle2 className="w-8 h-8 text-[#F94D1E] mx-auto" />
-                  <h5 className="text-sm font-bold text-[#0B1221]">Consultation Reserved!</h5>
-                  <p className="text-xs text-slate-700">
-                    Your 30-min discovery call is confirmed for <strong>{selectedMeetingDate}</strong> at{' '}
-                    <strong>{selectedMeetingTime}</strong>.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleBookMeeting} className="space-y-3 text-xs">
-                  <div>
-                    <label className="text-[#0B1221] font-medium block mb-1">Select Date</label>
-                    <input
-                      type="date"
-                      value={selectedMeetingDate}
-                      onChange={(e) => setSelectedMeetingDate(e.target.value)}
-                      className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl p-2 text-xs text-[#0B1221] focus:outline-none focus:border-[#F94D1E]"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[#0B1221] font-medium block mb-1">Select Time Slot</label>
-                    <select
-                      value={selectedMeetingTime}
-                      onChange={(e) => setSelectedMeetingTime(e.target.value)}
-                      className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl p-2 text-xs text-[#0B1221] focus:outline-none focus:border-[#F94D1E]"
-                    >
-                      <option value="09:00 AM IST">09:00 AM IST</option>
-                      <option value="11:00 AM IST">11:00 AM IST</option>
-                      <option value="02:00 PM IST">02:00 PM IST</option>
-                      <option value="04:00 PM IST">04:00 PM IST</option>
-                    </select>
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full py-2.5 rounded-xl bg-[#0B1221] hover:bg-[#F94D1E] text-white font-semibold text-xs transition-colors cursor-pointer"
-                  >
-                    Confirm Meeting Booking
-                  </button>
-                </form>
-              )}
-            </div>
-
-            <div className="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-5 space-y-2 text-xs text-slate-600">
-              <span className="font-bold text-[#0B1221] block text-sm">ManageMax Solutions Headquarters</span>
-              <p>Banka, Bihar, India</p>
-              <div className="pt-2 border-t border-slate-200 flex justify-between text-[11px] font-mono">
-                <span>Tel: +91 6205208204</span>
-                <span className="text-[#F94D1E]">info@managemax.com</span>
-              </div>
-            </div>
+        {/* Minimal Patna Headquarters Direct Strip */}
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-slate-600">
+          <div className="inline-flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-[#F94D1E]" />
+            <span>Patna, Bihar, India</span>
           </div>
+          <a
+            href="tel:+916205208204"
+            className="inline-flex items-center gap-2 hover:text-[#F94D1E] transition-colors"
+          >
+            <Phone className="w-4 h-4 text-[#F94D1E]" />
+            <span>+91 6205208204</span>
+          </a>
+          <a
+            href="mailto:info@managemax.com"
+            className="inline-flex items-center gap-2 hover:text-[#F94D1E] transition-colors"
+          >
+            <Mail className="w-4 h-4 text-[#F94D1E]" />
+            <span>info@managemax.com</span>
+          </a>
         </div>
       </div>
     </section>

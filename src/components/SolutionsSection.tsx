@@ -222,7 +222,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
       />
 
       {/* 2. Deep-Dive Sector Architecture Selector */}
-      <section id="sector-architecture-details" className="py-16 sm:py-20 bg-white">
+      <section id="sector-architecture-details" className="py-10 sm:py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-wrap items-center justify-center gap-2 bg-[#F8FAFC] p-2 rounded-2xl border border-slate-200 max-w-5xl mx-auto">
             {sectors.map((sector) => {

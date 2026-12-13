@@ -1,5 +1,6 @@
 import React from 'react';
 import { PageType } from '../types';
+import { pageToPath } from '../routes';
 import { COMPANY_INFO } from '../data/mockData';
 import techHeroBanner from '../assets/images/tech_hero_banner_1786479735808.jpg';
 import { ManageMaxLogo } from './ManageMaxLogo';
@@ -46,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span className="text-[#F94D1E] text-xs font-semibold uppercase tracking-widest block mb-1.5">
               Ready to Accelerate Your Operations?
             </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-medium text-white leading-[1.18] tracking-[-0.03em]">
               Let&apos;s Engineer a Solution Scaled to Your Goals
             </h3>
             <p className="text-slate-300 text-sm mt-1.5 leading-relaxed">
@@ -108,17 +109,23 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               {[
                 { label: 'EduPulse School ERP', page: 'edupulse' as PageType },
                 { label: 'TexFlow Textile ERP', page: 'products' as PageType },
-                { label: 'VisionGuard AI Camera', page: 'products' as PageType },
+                { label: 'VisionGuard AI Camera', page: 'solutions-sme' as PageType },
                 { label: 'BriefMind AI Reports', page: 'workflowautomate' as PageType },
                 { label: 'Connect360 WhatsApp API', page: 'connect360' as PageType },
               ].map(({ label, page }) => (
                 <li key={label}>
-                  <button
-                    onClick={() => onNavigate(page)}
+                  <a
+                    href={pageToPath(page)}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        onNavigate(page);
+                      }
+                    }}
                     className="hover:text-[#F94D1E] transition-colors text-left cursor-pointer"
                   >
                     {label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -136,12 +143,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 { label: 'Careers', page: 'careers' as PageType },
               ].map(({ label, page }) => (
                 <li key={label}>
-                  <button
-                    onClick={() => onNavigate(page)}
+                  <a
+                    href={pageToPath(page)}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        onNavigate(page);
+                      }
+                    }}
                     className="hover:text-[#F94D1E] transition-colors text-left cursor-pointer"
                   >
                     {label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

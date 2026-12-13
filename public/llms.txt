@@ -1,0 +1,35 @@
+# ManageMax Solutions Pvt Ltd
+
+> Official corporate portal: https://managemax.in
+> Headquarters: Patna, Bihar, India | Phone: +91 6205208204 | Email: info@managemax.com
+
+ManageMax Solutions Pvt Ltd builds enterprise SaaS platforms, AI computer vision software, automated executive report intelligence, and Official Meta WhatsApp Business API communication systems for schools, textile mills, factories, hospitals, retail chains, and SMEs.
+
+## Key Scale Metrics
+- Active Institutional Users: 1.2M+
+- Enterprise Clients: 250+
+- Daily WhatsApp Messages Processed: 4.8M+ (98% open rate)
+- Cloud Uptime SLA: 99.98%
+
+## Dedicated Company Pages
+- [About ManageMax](https://managemax.in/about-managemax): Full corporate profile, engineering pillars, product ecosystem, FAQs, and headquarters contact information.
+- [Key Achievements](https://managemax.in/key-achievements): Real deployment case studies across schools, textile mills, clinics, and retail networks.
+- [Careers](https://managemax.in/careers): Open engineering, AI vision, and product roles at ManageMax.
+
+## Proprietary Software Platforms
+- [Platform Overview](https://managemax.in/platform): Unified catalog of all ManageMax SaaS & AI platforms including TexFlow Textile ERP and VisionGuard AI.
+- [EduPulse School ERP](https://managemax.in/edupulse-erp): K-12 campus ERP with RFID attendance, UPI fees, CBSE/ICSE/IB report cards, school bus GPS, and WhatsApp parent alerts across 450+ campuses.
+- [CareMatrix Health OS](https://managemax.in/carematrix-os): HIPAA-compliant EHR, OPD token queues, IPD bed management, pharmacy billing, and automated patient reminders.
+- [LogiTrack & Retail 360](https://managemax.in/logitrack-360): Multi-store inventory synchronization, offline-first POS, fleet GPS dispatch, and ANPR yard tracking.
+- [Connect360 WhatsApp API](https://managemax.in/connect360-whatsapp): Official Meta WhatsApp Cloud API multi-agent support inbox, no-code bots, and automated OTP/fee/delivery notifications.
+- [WorkflowAutomate & BriefMind AI](https://managemax.in/workflow-automate-ai): Daily AI executive summaries, 99.4% GST invoice OCR extraction, approval matrices, and Tally/ERP integrations.
+
+## Services & Industry Solutions
+- [Services](https://managemax.in/services): Custom enterprise full-stack software, Edge AI CCTV vision, WhatsApp Business API integration, and AWS/GCP DevOps.
+- [Industry Solutions](https://managemax.in/solutions): Solutions spanning Textiles, Manufacturing, Energy & Utilities, Construction, Education, AI Camera Vision, Logistics, Smart Buildings, Oil & Gas, Traffic, Smart Cities, and Maritime.
+- [Education Solutions](https://managemax.in/solutions/education)
+- [Healthcare Solutions](https://managemax.in/solutions/healthcare)
+- [Textiles & Logistics Solutions](https://managemax.in/solutions/textiles-logistics)
+- [AI Vision & Automation](https://managemax.in/solutions/ai-vision)
+- [WhatsApp API Sandbox](https://managemax.in/whatsapp-api)
+- [Contact ManageMax](https://managemax.in/contact)

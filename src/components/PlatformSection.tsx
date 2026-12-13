@@ -196,7 +196,7 @@ const PlatformCard: React.FC<{
             </span>
 
             <div className="space-y-2.5">
-              <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+              <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] leading-[1.15] text-white">
                 {project.title}
               </h3>
               <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-md">
@@ -307,10 +307,10 @@ export const PlatformSection: React.FC<PlatformSectionProps> = ({
   return (
     <section
       id="home-platform-section"
-      className="py-16 sm:py-24 bg-[#F8FAFC] border-b border-slate-200/80"
+      className="py-10 sm:py-14 bg-[#F8FAFC] border-b border-slate-200/80"
     >
       {/* Centered 82-84%-width Header */}
-      <div className="w-[84%] sm:w-[82%] lg:w-[83%] max-w-[1440px] mx-auto mb-10 sm:mb-14">
+      <div className="w-[84%] sm:w-[82%] lg:w-[83%] max-w-[1440px] mx-auto mb-7 sm:mb-9">
         <div className="space-y-2.5">
           <div className="flex items-center gap-2.5">
             <span className="h-2 w-2 rounded-full bg-[#F94D1E]" />
@@ -318,7 +318,7 @@ export const PlatformSection: React.FC<PlatformSectionProps> = ({
               Platform
             </span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B1221] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-medium text-[#0B1221] tracking-[-0.03em] leading-[1.14]">
             Core Products Engineered for Real Operations
           </h2>
         </div>

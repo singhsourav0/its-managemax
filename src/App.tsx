@@ -1,10 +1,10 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { PageType } from './types';
+import { applyRouteSeo, normalizePathname, pageToPath, pathToPage } from './routes';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { HomeMinimalSection } from './components/HomeMinimalSection';
-import { Bot } from 'lucide-react';
 
 // Route-level code splitting: non-home pages load only when visited
 const ProductShowcase = lazy(() =>
@@ -49,9 +49,6 @@ const WorkflowAutomateSection = lazy(() =>
 const CommandPalette = lazy(() =>
   import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette }))
 );
-const AiSolutionAdvisor = lazy(() =>
-  import('./components/AiSolutionAdvisor').then((m) => ({ default: m.AiSolutionAdvisor }))
-);
 
 const PageFallback = () => (
   <div className="min-h-[60vh] bg-white flex items-center justify-center px-4">
@@ -63,17 +60,32 @@ const PageFallback = () => (
 );
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageType>('home');
+  const [currentPage, setCurrentPage] = useState<PageType>(() =>
+    typeof window !== 'undefined' ? pathToPage(window.location.pathname) : 'home'
+  );
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
-  const [advisorLoaded, setAdvisorLoaded] = useState<boolean>(false);
   const [selectedProductIdModal, setSelectedProductIdModal] = useState<string | null>(null);
 
-  // Prevent browser scroll restoration or anchor jumps from scrolling down on load
+  // Sync URL & per-page SEO meta tags (title, canonical, description, OpenGraph, JSON-LD)
+  useEffect(() => {
+    applyRouteSeo(currentPage);
+  }, [currentPage]);
+
+  // Prevent browser scroll restoration + handle browser Back/Forward buttons
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+
+    const onPopState = () => {
+      const resolvedPage = pathToPage(window.location.pathname);
+      setCurrentPage(resolvedPage);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   // Global Cmd+K / Ctrl+K shortcut without eagerly mounting CommandPalette
@@ -89,6 +101,10 @@ export default function App() {
   }, []);
 
   const handleNavigate = (page: PageType) => {
+    const targetPath = pageToPath(page);
+    if (normalizePathname(window.location.pathname) !== normalizePathname(targetPath)) {
+      window.history.pushState({ page }, '', targetPath);
+    }
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
@@ -96,6 +112,10 @@ export default function App() {
   const handleOpenProductDemo = (productId: string) => {
     setSelectedProductIdModal(productId);
     if (currentPage !== 'products') {
+      const targetPath = pageToPath('products');
+      if (normalizePathname(window.location.pathname) !== normalizePathname(targetPath)) {
+        window.history.pushState({ page: 'products' }, '', targetPath);
+      }
       setCurrentPage('products');
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -159,23 +179,6 @@ export default function App() {
           </Suspense>
         )}
       </main>
-
-      {/* Lightweight Floating AI Advisor trigger; mounts full chat chunk only when clicked */}
-      {!advisorLoaded ? (
-        <button
-          id="ai-advisor-fab"
-          onClick={() => setAdvisorLoaded(true)}
-          aria-label="Open ManageMax AI Solution Advisor"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#0B1221] hover:bg-[#F94D1E] text-white text-xs font-semibold shadow-lg transition-colors cursor-pointer"
-        >
-          <Bot className="w-4 h-4 text-[#F94D1E] group-hover:text-white" />
-          <span className="hidden sm:inline">AI Solution Advisor</span>
-        </button>
-      ) : (
-        <Suspense fallback={null}>
-          <AiSolutionAdvisor onNavigate={handleNavigate} defaultOpen />
-        </Suspense>
-      )}
 
       {/* Command Palette lazy-loaded only when opened */}
       {commandPaletteOpen && (

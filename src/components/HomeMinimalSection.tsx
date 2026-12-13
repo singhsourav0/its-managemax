@@ -1,13 +1,20 @@
-import React, { useRef } from 'react';
+import React, { useRef, lazy } from 'react';
 import { PageType } from '../types';
 import { CASE_STUDIES } from '../data/mockData';
-import { PlatformSection } from './PlatformSection';
-import { IndustryDeckSection } from './IndustryDeckSection';
+import { LazySection } from './LazySection';
+import { PartnerCtaCard } from './PartnerCtaCard';
 import edupulseHero from '../assets/images/edupulse_hero_1786479748518.jpg';
 import carematrixHero from '../assets/images/carematrix_hero_1786479761228.jpg';
 import logitrackHero from '../assets/images/logitrack_hero_1786479773473.jpg';
 import connect360Hero from '../assets/images/connect360_hero_1786479784257.jpg';
 import techHeroBanner from '../assets/images/tech_hero_banner_1786479735808.jpg';
+
+const PlatformSection = lazy(() =>
+  import('./PlatformSection').then((m) => ({ default: m.PlatformSection }))
+);
+const IndustryDeckSection = lazy(() =>
+  import('./IndustryDeckSection').then((m) => ({ default: m.IndustryDeckSection }))
+);
 import {
   ArrowRight,
   ChevronLeft,
@@ -81,7 +88,7 @@ export const HomeMinimalSection: React.FC<HomeMinimalSectionProps> = ({
   return (
     <div className="bg-white text-[#0B1221]">
       {/* 1. ZeexAI-style KEY ACHIEVEMENTS */}
-      <section className="mm-cv-auto py-12 sm:py-16 bg-[#F8FAFC] border-b border-slate-200/80 overflow-hidden">
+      <section className="mm-cv-auto py-8 sm:py-11 bg-[#F8FAFC] border-b border-slate-200/80 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -134,17 +141,20 @@ export const HomeMinimalSection: React.FC<HomeMinimalSectionProps> = ({
         </div>
       </section>
 
-      {/* 2. Centered 83%-Width Color-Coded Stacked Platform Section */}
-      <PlatformSection
-        onNavigate={onNavigate}
-        onOpenProductDemo={onOpenProductDemo}
-      />
+      {/* 2. Centered 83%-Width Color-Coded Stacked Platform Section (Lazy Mounted) */}
+      <LazySection minHeight="720px" rootMargin="420px 0px">
+        <PlatformSection
+          onNavigate={onNavigate}
+          onOpenProductDemo={onOpenProductDemo}
+        />
+      </LazySection>
 
-      {/* 3. Services We Provide */}
-      <section className="mm-cv-auto py-16 sm:py-20 bg-white border-b border-slate-200/80">
+      {/* 3. Services We Provide (Lazy Mounted) */}
+      <LazySection minHeight="360px" rootMargin="360px 0px">
+      <section className="mm-cv-auto py-10 sm:py-12 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1221] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-medium text-[#0B1221] tracking-[-0.03em] leading-[1.14]">
               Services We Provide
             </h2>
             <p className="text-slate-600 text-sm sm:text-base">
@@ -178,16 +188,29 @@ export const HomeMinimalSection: React.FC<HomeMinimalSectionProps> = ({
           </div>
         </div>
       </section>
+      </LazySection>
 
-      {/* 4. Unified AI & Surveillance Ecosystem — 8am Showcase Fanned Card Arch */}
-      <IndustryDeckSection onNavigate={onNavigate} />
+      {/* 4. Unified AI & Surveillance Ecosystem — 8am Showcase Fanned Card Arch (Lazy Mounted) */}
+      <LazySection minHeight="560px" rootMargin="380px 0px">
+        <IndustryDeckSection onNavigate={onNavigate} />
+      </LazySection>
 
-      {/* 5. Client Testimonials (LAST section above Footer) — Manual Left/Right Rounded Controls */}
-      <section className="mm-cv-auto py-16 sm:py-20 bg-white">
+      {/* 4.5. Partner CTA Card (Directly Before Client Testimonials) */}
+      <LazySection minHeight="220px" rootMargin="340px 0px">
+        <section className="mm-cv-auto py-8 sm:py-11 bg-white border-b border-slate-200/80">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <PartnerCtaCard onNavigate={onNavigate} />
+          </div>
+        </section>
+      </LazySection>
+
+      {/* 5. Client Testimonials (LAST section above Footer) — Manual Left/Right Rounded Controls (Lazy Mounted) */}
+      <LazySection minHeight="320px" rootMargin="320px 0px">
+      <section className="mm-cv-auto py-10 sm:py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1221] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-medium text-[#0B1221] tracking-[-0.03em] leading-[1.14]">
                 Client Testimonials
               </h2>
               <p className="text-slate-600 text-sm sm:text-base">
@@ -247,6 +270,7 @@ export const HomeMinimalSection: React.FC<HomeMinimalSectionProps> = ({
           </div>
         </div>
       </section>
+      </LazySection>
     </div>
   );
 };
