@@ -140,7 +140,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                   <a
-                    href={`https://wa.me/916205208204?text=${summaryMessage}`}
+                    href={`https://wa.me/919693149491?text=${summaryMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F94D1E] hover:bg-[#E03D10] text-white text-xs sm:text-sm font-medium transition-colors"
@@ -295,11 +295,11 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
             <span>Patna, Bihar, India</span>
           </div>
           <a
-            href="tel:+916205208204"
+            href="tel:+919693149491"
             className="inline-flex items-center gap-2 hover:text-[#F94D1E] transition-colors"
           >
             <Phone className="w-4 h-4 text-[#F94D1E]" />
-            <span>+91 6205208204</span>
+            <span>+91 9693149491</span>
           </a>
           <a
             href="mailto:info@managemax.com"

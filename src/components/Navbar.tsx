@@ -307,9 +307,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
-            <a href="tel:+916205208204" className="inline-flex items-center gap-1.5 font-medium hover:text-[#F94D1E]">
+            <a href="tel:+919693149491" className="inline-flex items-center gap-1.5 font-medium hover:text-[#F94D1E]">
               <PhoneCall className="w-3.5 h-3.5 text-[#F94D1E]" />
-              <span>+91 6205208204</span>
+              <span>+91 9693149491</span>
             </a>
             <button
               onClick={() => handleNavClick('contact')}

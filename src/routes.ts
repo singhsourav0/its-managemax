@@ -54,11 +54,11 @@ export const ROUTE_META: Record<PageType, RouteMeta> = {
     page: 'careers',
     path: '/careers',
     aliases: ['/jobs', '/hiring'],
-    title: 'Careers at ManageMax Solutions Pvt Ltd — Engineering, AI & Product Roles',
+    title: 'Careers at ManageMax Solutions Pvt Ltd — Upcoming Engineering & AI Roles',
     description:
-      'Join ManageMax Solutions Pvt Ltd. Explore open engineering, full-stack TypeScript, AI computer vision, product design, and DevOps roles building high-throughput software.',
+      'Careers at ManageMax Solutions Pvt Ltd (Patna, Bihar, India). Open positions are coming soon across full-stack TypeScript engineering, AI computer vision, and cloud architecture. Join our talent pool via info@managemax.com.',
     keywords:
-      'ManageMax careers, software engineering jobs ManageMax, AI computer vision engineer India, full stack React TypeScript jobs',
+      'ManageMax careers, software engineering jobs ManageMax, AI computer vision engineer Patna, full stack TypeScript careers',
     breadcrumb: 'Careers',
     schemaType: 'CollectionPage',
   },
@@ -219,7 +219,7 @@ export const ROUTE_META: Record<PageType, RouteMeta> = {
     aliases: ['/contact-us', '/schedule-demo'],
     title: 'Contact ManageMax Solutions Pvt Ltd — Book a Demo or Architecture Review',
     description:
-      'Connect with ManageMax Solutions Pvt Ltd (+91 6205208204, info@managemax.com, Patna, Bihar, India) for enterprise demos of EduPulse, TexFlow, VisionGuard AI, BriefMind, and Connect360.',
+      'Connect with ManageMax Solutions Pvt Ltd (+91 9693149491, info@managemax.com, Patna, Bihar, India) for enterprise demos of EduPulse, TexFlow, VisionGuard AI, BriefMind, and Connect360.',
     keywords: 'Contact ManageMax, ManageMax phone number email, book ManageMax demo, software solutions inquiry',
     breadcrumb: 'Contact Us',
     schemaType: 'ContactPage',
@@ -290,7 +290,7 @@ export const applyRouteSeo = (page: PageType) => {
         url: `${SITE_ORIGIN}/`,
         logo: `${SITE_ORIGIN}/managemax-email-logo.png`,
         email: 'info@managemax.com',
-        telephone: '+91-6205208204',
+        telephone: '+91-9693149491',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Patna',

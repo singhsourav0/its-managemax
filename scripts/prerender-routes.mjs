@@ -83,7 +83,7 @@ const PAGES = [
         items: [
           'Legal Entity: ManageMax Solutions Pvt Ltd (Official Website: https://managemax.in)',
           'Headquarters: Patna, Bihar, India',
-          'Phone: +91 6205208204 | Official Email: info@managemax.com',
+          'Phone: +91 9693149491 | Official Email: info@managemax.com',
           'Operational Scale: 1.2M+ active institutional users, 250+ enterprise clients, 4.8M+ daily WhatsApp alerts processed, 99.98% uptime SLA.',
         ],
       },
@@ -111,7 +111,7 @@ const PAGES = [
         items: [
           'What does ManageMax Solutions Pvt Ltd do? It builds domain-specific ERPs (EduPulse, TexFlow, CareMatrix, LogiTrack), AI camera activity vision (VisionGuard), AI report summarization (BriefMind), and Official Meta WhatsApp automation (Connect360).',
           'Where is ManageMax headquartered? Patna, Bihar, India, supporting deployments nationwide and internationally.',
-          'How to contact ManageMax? Call +91 6205208204, email info@managemax.com, or book an architecture consultation at https://managemax.in/contact.',
+          'How to contact ManageMax? Call +91 9693149491, email info@managemax.com, or book an architecture consultation at https://managemax.in/contact.',
         ],
       },
     ],
@@ -122,7 +122,7 @@ const PAGES = [
       },
       {
         q: 'Where is ManageMax Solutions Pvt Ltd headquartered?',
-        a: 'ManageMax Solutions Pvt Ltd is headquartered in Patna, Bihar, India, with direct sales and support via +91 6205208204 and info@managemax.com.',
+        a: 'ManageMax Solutions Pvt Ltd is headquartered in Patna, Bihar, India, with direct sales and support via +91 9693149491 and info@managemax.com.',
       },
       {
         q: 'Who uses ManageMax software platforms?',
@@ -153,20 +153,20 @@ const PAGES = [
   },
   {
     routePath: '/careers',
-    title: 'Careers at ManageMax Solutions Pvt Ltd — Engineering, AI & Product Roles',
+    title: 'Careers at ManageMax Solutions Pvt Ltd — Upcoming Engineering & AI Roles',
     description:
-      'Join ManageMax Solutions Pvt Ltd. Explore open engineering, full-stack TypeScript, AI computer vision, product design, and DevOps roles.',
-    keywords: 'ManageMax careers, software engineering jobs India, AI computer vision engineer jobs',
+      'Careers at ManageMax Solutions Pvt Ltd (Patna, Bihar, India). Open positions are coming soon across full-stack TypeScript engineering, AI computer vision, and cloud architecture.',
+    keywords: 'ManageMax careers, software engineering jobs Patna, AI computer vision engineer jobs',
     schemaType: 'CollectionPage',
-    h1: 'Careers at ManageMax Solutions Pvt Ltd',
-    lead: 'Join engineers, AI researchers, and product architects building high-throughput operational software and computer vision systems.',
+    h1: 'Careers at ManageMax Solutions Pvt Ltd (Coming Soon)',
+    lead: 'We are preparing our next hiring cohort at ManageMax Solutions Pvt Ltd (Patna HQ & Hybrid/Remote). Formal job openings will be announced soon — send profiles or join the talent waitlist via info@managemax.com or +91 9693149491.',
     sections: [
       {
-        heading: 'Core Engineering Disciplines',
+        heading: 'Upcoming Engineering Disciplines',
         items: [
-          'Full Stack TypeScript & React Web Systems — Multi-tenant ERPs and real-time operational consoles.',
-          'Applied AI, PyTorch/YOLO Edge Vision & LLM Pipelines — CCTV activity detection and document OCR summarization.',
-          'Cloud Infrastructure, Kubernetes & Security Engineering — AWS/GCP auto-scaling, ISO 27001 hardening, and 99.98% uptime.',
+          'Full Stack & Domain ERPs (React, TypeScript, Node.js, PostgreSQL).',
+          'Applied AI & CCTV Vision (PyTorch, edge video inference, OCR summarization).',
+          'Cloud Infrastructure & Official Meta WhatsApp Cloud API Automation.',
         ],
       },
     ],
@@ -435,7 +435,7 @@ const PAGES = [
     routePath: '/contact',
     title: 'Contact ManageMax Solutions Pvt Ltd — Book a Demo or Architecture Review',
     description:
-      'Connect with ManageMax Solutions Pvt Ltd (+91 6205208204, info@managemax.com, Patna, Bihar, India) for enterprise demos of EduPulse, TexFlow, VisionGuard AI, BriefMind, and Connect360.',
+      'Connect with ManageMax Solutions Pvt Ltd (+91 9693149491, info@managemax.com, Patna, Bihar, India) for enterprise demos of EduPulse, TexFlow, VisionGuard AI, BriefMind, and Connect360.',
     keywords: 'Contact ManageMax, ManageMax phone number email, book ManageMax demo',
     schemaType: 'ContactPage',
     h1: 'Contact ManageMax Solutions Pvt Ltd',
@@ -446,7 +446,7 @@ const PAGES = [
         items: [
           'Company: ManageMax Solutions Pvt Ltd',
           'Headquarters: Patna, Bihar, India',
-          'Telephone / WhatsApp: +91 6205208204',
+          'Telephone / WhatsApp: +91 9693149491',
           'Email: info@managemax.com',
           'Website: https://managemax.in',
         ],
@@ -473,7 +473,7 @@ const buildJsonLd = (page) => {
       url: `${SITE_ORIGIN}/`,
       logo: `${SITE_ORIGIN}/managemax-email-logo.png`,
       email: 'info@managemax.com',
-      telephone: '+91-6205208204',
+      telephone: '+91-9693149491',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Patna',
@@ -558,7 +558,7 @@ const buildSemanticFallbackHtml = (page) => {
           </ul>
         </nav>
         <footer style="margin-top: 24px; color: #475569; font-size: 14px;">
-          <p>ManageMax Solutions Pvt Ltd · Patna, Bihar, India · +91 6205208204 · info@managemax.com</p>
+          <p>ManageMax Solutions Pvt Ltd · Patna, Bihar, India · +91 9693149491 · info@managemax.com</p>
         </footer>
       </div>
     </div>`;

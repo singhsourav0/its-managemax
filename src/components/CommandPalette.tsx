@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { PageType } from '../types';
-import { SAAS_PRODUCTS, SERVICES, CASE_STUDIES, JOB_OPENINGS } from '../data/mockData';
+import { SAAS_PRODUCTS, SERVICES, CASE_STUDIES } from '../data/mockData';
 import { Search, X, ChevronRight } from 'lucide-react';
 
 interface CommandPaletteProps {
@@ -39,9 +39,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   );
   const filteredStudies = CASE_STUDIES.filter(
     (c) => c.title.toLowerCase().includes(q) || c.clientName.toLowerCase().includes(q)
-  );
-  const filteredJobs = JOB_OPENINGS.filter(
-    (j) => j.title.toLowerCase().includes(q) || j.department.toLowerCase().includes(q)
   );
 
   return (
@@ -169,32 +166,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     <span className="text-[11px] text-slate-500">{c.title}</span>
                   </div>
                   <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
-                </button>
-              ))}
-            </div>
-          )}
-
-          {filteredJobs.length > 0 && (
-            <div className="space-y-1.5 pt-2">
-              <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">
-                Careers &amp; Openings
-              </span>
-              {filteredJobs.map((j) => (
-                <button
-                  key={j.id}
-                  onClick={() => {
-                    onClose();
-                    onNavigate('careers');
-                  }}
-                  className="w-full text-left p-2.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 flex items-center justify-between cursor-pointer transition-colors"
-                >
-                  <div>
-                    <span className="font-bold text-[#0B1221] block">{j.title}</span>
-                    <span className="text-[11px] text-slate-500">
-                      {j.department} · {j.location}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-semibold text-emerald-700 shrink-0">{j.salaryRange}</span>
                 </button>
               ))}
             </div>

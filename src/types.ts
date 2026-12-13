@@ -73,19 +73,6 @@ export interface CaseStudy {
   featured: boolean;
 }
 
-export interface JobOpening {
-  id: string;
-  title: string;
-  department: 'Engineering' | 'Product' | 'Solutions & Sales' | 'Design' | 'DevOps';
-  location: 'Remote' | 'Hybrid (Tech Park)' | 'On-site';
-  type: 'Full-time' | 'Contract';
-  experience: string;
-  salaryRange: string;
-  description: string;
-  requirements: string[];
-  responsibilities: string[];
-}
-
 export interface WhatsAppTemplate {
   id: string;
   title: string;
@@ -96,15 +83,4 @@ export interface WhatsAppTemplate {
     parameters: Record<string, string>;
   };
   description: string;
-}
-
-
-export interface ChatMessage {
-  id: string;
-  sender: 'user' | 'assistant';
-  text: string;
-  recommendedProduct?: string;
-  estimatedTimeline?: string;
-  suggestedModules?: string[];
-  timestamp: string;
 }

@@ -1,4 +1,4 @@
-import { SaaSProduct, ServiceItem, CaseStudy, JobOpening, WhatsAppTemplate } from '../types';
+import { SaaSProduct, ServiceItem, CaseStudy, WhatsAppTemplate } from '../types';
 
 export const COMPANY_INFO = {
   name: 'ManageMax Solutions Pvt Ltd',
@@ -11,7 +11,7 @@ export const COMPANY_INFO = {
     { label: 'System Uptime SLA', value: '99.98%' },
   ],
   offices: [
-    { city: 'Headquarters', address: 'Patna, Bihar, India', phone: '+91 6205208204', email: 'info@managemax.com' },
+    { city: 'Headquarters', address: 'Patna, Bihar, India', phone: '+91 9693149491', email: 'info@managemax.com' },
   ],
 };
 
@@ -517,95 +517,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       organization: 'Suraj Textile Mills'
     },
     featured: true
-  }
-];
-
-export const JOB_OPENINGS: JobOpening[] = [
-  {
-    id: 'job-01',
-    title: 'Senior Full-Stack Engineer (React + Node.js)',
-    department: 'Engineering',
-    location: 'Hybrid (Tech Park)',
-    type: 'Full-time',
-    experience: '4+ Years',
-    salaryRange: '$90,000 - $130,000 / yr',
-    description: 'Lead the architecture and feature enhancement of our core SaaS products (EduPulse ERP & CareMatrix Health OS). You will build high-throughput APIs, optimize React frontend performance, and craft delightful enterprise user interfaces.',
-    requirements: [
-      'Strong proficiency in TypeScript, React 18+, Node.js (Express), and SQL/NoSQL databases',
-      'Experience building or integrating RESTful APIs and real-time WebSockets',
-      'Familiarity with containerized deployments (Docker, Kubernetes/Cloud Run)',
-      'Passion for building accessible, clean UI/UX with modern Tailwind CSS'
-    ],
-    responsibilities: [
-      'Design, write, and maintain clean TypeScript code across frontend and backend microservices',
-      'Collaborate with Product Managers to break down complex institutional requirements into robust technical architecture',
-      'Conduct code reviews, write unit tests, and mentor junior engineers',
-      'Optimize database queries and system response times'
-    ]
-  },
-  {
-    id: 'job-02',
-    title: 'WhatsApp API & Integration Specialist',
-    department: 'Engineering',
-    location: 'Remote',
-    type: 'Full-time',
-    experience: '3+ Years',
-    salaryRange: '$80,000 - $115,000 / yr',
-    description: 'Specialize in Meta WhatsApp Business Cloud API integration, webhooks engineering, conversational bot flows, and high-volume message queue processing.',
-    requirements: [
-      'Deep hands-on experience with Meta WhatsApp Business Cloud API or BSP platforms (Twilio, Gupshup)',
-      'Expertise in Node.js, Webhooks, Redis rate-limiting, and async queue workers (BullMQ)',
-      'Experience integrating AI LLM models (Gemini / OpenAI) into chatbot conversation trees',
-      'Strong understanding of Meta template submission guidelines and green tick verification'
-    ],
-    responsibilities: [
-      'Architect and scale the Connect360 WhatsApp suite handling millions of daily notifications',
-      'Build custom Webhook triggers linking EduPulse, CareMatrix, and external CRM systems to WhatsApp',
-      'Monitor message delivery SLAs, throughput, and error recovery channels',
-      'Assist client technical teams during API onboarding'
-    ]
-  },
-  {
-    id: 'job-03',
-    title: 'Healthcare & EdTech Product Manager',
-    department: 'Product',
-    location: 'Hybrid (Tech Park)',
-    type: 'Full-time',
-    experience: '5+ Years',
-    salaryRange: '$100,000 - $140,000 / yr',
-    description: 'Drive the product vision, roadmap, and user research for CareMatrix Health OS and EduPulse School ERP. Interface directly with school principals and hospital medical directors.',
-    requirements: [
-      'Proven track record as a B2B SaaS Product Manager in Healthcare, EdTech, or Enterprise ERP domains',
-      'Ability to translate complex domain workflows (e.g. OPD billing, exam grading formulas) into intuitive wireframes',
-      'Experience conducting user interviews, sprint planning, and data-driven prioritization',
-      'Familiarity with compliance standards (HIPAA, GDPR)'
-    ],
-    responsibilities: [
-      'Define clear product requirements (PRDs), user stories, and feature acceptance criteria',
-      'Work closely with engineering, design, and customer success teams to deliver on feature milestones',
-      'Analyze product usage telemetry to identify feature adoption gaps and optimization opportunities'
-    ]
-  },
-  {
-    id: 'job-04',
-    title: 'Solutions Architect & Technical Lead',
-    department: 'Solutions & Sales',
-    location: 'On-site',
-    type: 'Full-time',
-    experience: '6+ Years',
-    salaryRange: '$120,000 - $160,000 / yr',
-    description: 'Partner with enterprise clients to scope custom software architecture, design multi-tenant cloud systems, and lead high-impact technical proposals.',
-    requirements: [
-      'Background in software engineering architecture with expertise in cloud native systems',
-      'Exceptional communication skills to present technical solutions to C-suite executives',
-      'Hands-on knowledge of security standards, system integration patterns, and cloud cost optimization',
-      'Experience writing detailed technical proposals and RFPs'
-    ],
-    responsibilities: [
-      'Lead technical discovery sessions with prospective clients to understand software needs',
-      'Design high-level architecture blueprints for custom software and enterprise SaaS deployments',
-      'Guide engineering teams during initial project kickoff to ensure architectural fidelity'
-    ]
   }
 ];
 
