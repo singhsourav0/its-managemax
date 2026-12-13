@@ -1,3 +1,4 @@
+import { lookup, Resolver } from 'dns/promises';
 import nodemailer from 'nodemailer';
 import { Pool } from 'pg';
 
@@ -14,7 +15,27 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 let pgPool = null;
 let tableReady = false;
 
-function getPgPool() {
+async function resolveHostFast(hostname) {
+  try {
+    const osLookup = lookup(hostname, { family: 4 }).then((r) => r.address);
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('DNS lookup timeout')), 1500)
+    );
+    return await Promise.race([osLookup, timeout]);
+  } catch {
+    try {
+      const resolver = new Resolver();
+      resolver.setServers(['1.1.1.1', '8.8.8.8']);
+      const addresses = await resolver.resolve4(hostname);
+      if (addresses[0]) return addresses[0];
+    } catch {
+      // Fall back to original hostname
+    }
+    return hostname;
+  }
+}
+
+async function getPgPool() {
   const connectionString = (process.env.DATABASE_URL || '').trim();
   const pgHost = (process.env.PGHOST || '').trim();
   const pgUser = (process.env.PGUSER || '').trim();
@@ -26,32 +47,56 @@ function getPgPool() {
   }
 
   if (!pgPool) {
-    const ssl =
-      process.env.PG_SSL === 'false' || process.env.PGSSLMODE === 'disable'
-        ? false
-        : { rejectUnauthorized: false };
+    const sslDisabled =
+      process.env.PG_SSL === 'false' || process.env.PGSSLMODE === 'disable';
+
+    let targetHostname = pgHost;
+    let resolvedConnectionString = connectionString;
+
+    if (connectionString) {
+      try {
+        const parsed = new URL(connectionString);
+        targetHostname = parsed.hostname;
+        const resolvedIp = await resolveHostFast(targetHostname);
+        if (resolvedIp !== targetHostname) {
+          parsed.hostname = resolvedIp;
+          resolvedConnectionString = parsed.toString();
+        }
+      } catch {
+        // Keep connectionString as-is if URL parsing fails
+      }
+    }
+
+    const resolvedHost = connectionString ? undefined : await resolveHostFast(pgHost);
+    const ssl = sslDisabled
+      ? false
+      : { rejectUnauthorized: false, servername: targetHostname || undefined };
 
     pgPool = new Pool(
       connectionString
         ? {
-          connectionString,
-          max: 2,
-          idleTimeoutMillis: 10000,
-          connectionTimeoutMillis: 10000,
-          ssl,
-        }
+            connectionString: resolvedConnectionString,
+            max: 2,
+            idleTimeoutMillis: 10000,
+            connectionTimeoutMillis: 10000,
+            ssl,
+          }
         : {
-          host: pgHost,
-          port: Number(process.env.PGPORT || 5432),
-          database: pgDatabase,
-          user: pgUser,
-          password: pgPassword,
-          max: 2,
-          idleTimeoutMillis: 10000,
-          connectionTimeoutMillis: 10000,
-          ssl,
-        }
+            host: resolvedHost,
+            port: Number(process.env.PGPORT || 5432),
+            database: pgDatabase,
+            user: pgUser,
+            password: pgPassword,
+            max: 2,
+            idleTimeoutMillis: 10000,
+            connectionTimeoutMillis: 10000,
+            ssl,
+          }
     );
+
+    pgPool.on('error', () => {
+      pgPool = null;
+    });
   }
   return pgPool;
 }
@@ -98,49 +143,48 @@ function getCorsHeaders(origin) {
 }
 
 function extractVisitorEmail(fields) {
-  const candidate =
-    fields['Email / Phone'] ||
-    fields.Email ||
-    fields.email ||
-    fields.contact ||
-    '';
-  const cleaned = sanitizeHeader(candidate);
-  return EMAIL_REGEX.test(cleaned) ? cleaned : '';
+  const candidates = [
+    fields.Email,
+    fields.email,
+    fields['Email / Phone'],
+    fields.contact,
+  ];
+  for (const candidate of candidates) {
+    const cleaned = sanitizeHeader(candidate);
+    if (EMAIL_REGEX.test(cleaned)) return cleaned;
+  }
+  return '';
 }
 
 function normalizeLead(fields, payloadSource) {
   const name = String(
     fields.Name || fields.name || fields.Candidate || fields.candidate || ''
   ).trim();
-  const contact = String(
-    fields['Email / Phone'] ||
-    fields.Phone ||
-    fields.phone ||
-    fields.Email ||
-    fields.email ||
-    fields.contact ||
-    ''
-  ).trim();
   const explicitEmail = sanitizeHeader(fields.Email || fields.email || '');
+  const explicitPhone = String(fields.Phone || fields.phone || '').trim();
+  const combinedFallback = String(fields['Email / Phone'] || fields.contact || '').trim();
+
   const email = EMAIL_REGEX.test(explicitEmail)
     ? explicitEmail
-    : EMAIL_REGEX.test(contact)
-      ? contact
-      : '';
-  const explicitPhone = String(fields.Phone || fields.phone || '').trim();
+    : EMAIL_REGEX.test(combinedFallback)
+    ? combinedFallback
+    : '';
   const phone = explicitPhone
     ? explicitPhone
-    : !EMAIL_REGEX.test(contact) && (contact.match(/\d/g) || []).length >= 7
-      ? contact
-      : '';
+    : !EMAIL_REGEX.test(combinedFallback) && (combinedFallback.match(/\d/g) || []).length >= 7
+    ? combinedFallback
+    : '';
+  const contact =
+    [phone, email].filter(Boolean).join(' · ') || combinedFallback;
+
   const goal = String(
     fields.Goal ||
-    fields.goal ||
-    fields.Track ||
-    fields.track ||
-    fields.Message ||
-    fields.message ||
-    ''
+      fields.goal ||
+      fields.Track ||
+      fields.track ||
+      fields.Message ||
+      fields.message ||
+      ''
   ).trim();
   const source = String(
     fields.Source || fields.source || payloadSource || 'Website'
@@ -157,61 +201,193 @@ function formatIstTimestamp() {
   }).format(new Date());
 }
 
-function buildInternalEmailHtml({ subject, fields, timestamp, visitorEmail, source }) {
-  const rowsHtml = Object.entries(fields)
-    .filter(([, val]) => String(val ?? '').trim() !== '')
+function formatTelHref(phone) {
+  const cleaned = String(phone || '').replace(/[^\d+]/g, '');
+  return cleaned ? `tel:${cleaned}` : '';
+}
+
+function buildInternalEmailHtml({ subject, lead, timestamp, fields }) {
+  const clientName = lead.name || 'Website Visitor';
+  const telHref = formatTelHref(lead.phone);
+  const mailHref = lead.email ? `mailto:${lead.email}` : '';
+
+  const extraEntries = Object.entries(fields).filter(([key, val]) => {
+    const k = key.toLowerCase();
+    return (
+      String(val ?? '').trim() !== '' &&
+      !['name', 'candidate', 'phone', 'email', 'email / phone', 'contact', 'goal', 'track', 'message', 'source'].includes(k)
+    );
+  });
+
+  const extraRowsHtml = extraEntries
     .map(
-      ([label, val]) => `
-      <tr>
-        <td style="padding:12px 16px;border-bottom:1px solid #E2E8F0;width:150px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#64748B;vertical-align:top;background:#F8FAFC;">
-          ${escapeHtml(label)}
-        </td>
-        <td style="padding:12px 16px;border-bottom:1px solid #E2E8F0;font-size:14px;line-height:1.55;color:#0B1221;white-space:pre-line;">
-          ${escapeHtml(val)}
-        </td>
-      </tr>`
+      ([k, v]) => `
+        <tr>
+          <td style="padding:10px 0;border-top:1px solid #E2E8F0;font-size:12px;font-weight:600;color:#64748B;width:130px;vertical-align:top;">
+            ${escapeHtml(k)}
+          </td>
+          <td style="padding:10px 0;border-top:1px solid #E2E8F0;font-size:14px;color:#0B1221;">
+            ${escapeHtml(v)}
+          </td>
+        </tr>`
     )
     .join('');
 
   return `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>
-<body style="margin:0;padding:24px 12px;background-color:#F1F5F9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0B1221;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E2E8F0;">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin:0;padding:28px 12px;background-color:#F3F5F8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0B1221;-webkit-font-smoothing:antialiased;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;">
+    <!-- Top Brand Header -->
     <tr>
-      <td style="height:4px;background:#F94D1E;font-size:0;line-height:0;">&nbsp;</td>
-    </tr>
-    <tr>
-      <td style="background:#0B1221;padding:24px 28px;color:#FFFFFF;">
-        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#FF8A65;margin-bottom:6px;">
-          New Client Lead · ${escapeHtml(source || 'Website')}
-        </div>
-        <h1 style="margin:0;font-size:20px;line-height:1.3;font-weight:700;color:#FFFFFF;">
-          ${escapeHtml(subject)}
-        </h1>
-        <p style="margin:8px 0 0;font-size:12px;color:#CBD5E1;">
-          Received ${escapeHtml(timestamp)} IST
-        </p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding:24px 28px;">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;border-collapse:collapse;">
-          ${rowsHtml}
+      <td style="padding:0 4px 14px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+          <tr>
+            <td style="vertical-align:middle;">
+              <span style="display:inline-block;vertical-align:middle;font-size:18px;font-weight:800;letter-spacing:-0.03em;color:#0B1221;">
+                manage<span style="color:#F94D1E;">max</span>
+              </span>
+            </td>
+            <td align="right" style="vertical-align:middle;">
+              <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#FFF4F0;border:1px solid #FED7CA;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#F94D1E;">
+                New Client Lead
+              </span>
+            </td>
+          </tr>
         </table>
-        ${visitorEmail
-      ? `<p style="margin:18px 0 0;font-size:12px;color:#475569;">Tip: Hit <strong>Reply</strong> in your inbox to respond directly to <a href="mailto:${escapeHtml(
-        visitorEmail
-      )}" style="color:#F94D1E;text-decoration:none;font-weight:600;">${escapeHtml(
-        visitorEmail
-      )}</a>.</p>`
-      : ''
-    }
       </td>
     </tr>
+
+    <!-- Main White Card -->
     <tr>
-      <td style="padding:16px 28px;background:#F8FAFC;border-top:1px solid #E2E8F0;font-size:11px;color:#64748B;">
-        ManageMax Solutions Pvt Ltd · Patna, Bihar, India · <a href="https://managemax.in" style="color:#0B1221;text-decoration:none;font-weight:600;">managemax.in</a> · +91 9693149491
+      <td style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
+        <!-- Subtle top accent -->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+          <tr>
+            <td style="height:4px;background:linear-gradient(90deg,#0B1221 0%,#F94D1E 100%);font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+
+          <!-- Lead Title & Timestamp -->
+          <tr>
+            <td style="padding:28px 28px 20px;border-bottom:1px solid #F1F5F9;">
+              <div style="font-size:12px;font-weight:600;color:#64748B;margin-bottom:6px;">
+                ${escapeHtml(lead.source || 'Website')} &bull; ${escapeHtml(timestamp)} IST
+              </div>
+              <h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-0.02em;color:#0B1221;">
+                ${escapeHtml(clientName)}
+              </h1>
+              <p style="margin:6px 0 0;font-size:14px;color:#475569;">
+                Submitted an inquiry through your website contact form.
+              </p>
+
+              <!-- Quick Action Buttons -->
+              ${
+                telHref || mailHref
+                  ? `<table role="presentation" cellspacing="0" cellpadding="0" style="margin-top:18px;">
+                      <tr>
+                        ${
+                          telHref
+                            ? `<td style="padding-right:10px;">
+                                <a href="${escapeHtml(telHref)}" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#F94D1E;color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none;">
+                                  Call ${escapeHtml(lead.phone)}
+                                </a>
+                              </td>`
+                            : ''
+                        }
+                        ${
+                          mailHref
+                            ? `<td>
+                                <a href="${escapeHtml(mailHref)}" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#0B1221;color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none;">
+                                  Reply by Email
+                                </a>
+                              </td>`
+                            : ''
+                        }
+                      </tr>
+                    </table>`
+                  : ''
+              }
+            </td>
+          </tr>
+
+          <!-- Client Goal Highlight -->
+          ${
+            lead.goal
+              ? `<tr>
+                  <td style="padding:22px 28px 6px;">
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#64748B;margin-bottom:8px;">
+                      Requirement / Goal
+                    </div>
+                    <div style="padding:14px 16px;background:#FFF8F5;border-left:3px solid #F94D1E;border-radius:0 10px 10px 0;font-size:15px;line-height:1.55;color:#0B1221;font-weight:500;white-space:pre-line;">
+                      ${escapeHtml(lead.goal)}
+                    </div>
+                  </td>
+                </tr>`
+              : ''
+          }
+
+          <!-- Structured Contact Details -->
+          <tr>
+            <td style="padding:18px 28px 26px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:4px 16px;">
+                <tr>
+                  <td style="padding:11px 0;font-size:12px;font-weight:600;color:#64748B;width:130px;vertical-align:top;">
+                    Client Name
+                  </td>
+                  <td style="padding:11px 0;font-size:14px;font-weight:600;color:#0B1221;">
+                    ${escapeHtml(clientName)}
+                  </td>
+                </tr>
+                ${
+                  lead.phone
+                    ? `<tr>
+                        <td style="padding:11px 0;border-top:1px solid #E2E8F0;font-size:12px;font-weight:600;color:#64748B;width:130px;vertical-align:top;">
+                          Phone Number
+                        </td>
+                        <td style="padding:11px 0;border-top:1px solid #E2E8F0;font-size:14px;font-weight:600;color:#0B1221;">
+                          <a href="${escapeHtml(telHref)}" style="color:#0B1221;text-decoration:none;">${escapeHtml(lead.phone)}</a>
+                        </td>
+                      </tr>`
+                    : ''
+                }
+                ${
+                  lead.email
+                    ? `<tr>
+                        <td style="padding:11px 0;border-top:1px solid #E2E8F0;font-size:12px;font-weight:600;color:#64748B;width:130px;vertical-align:top;">
+                          Email Address
+                        </td>
+                        <td style="padding:11px 0;border-top:1px solid #E2E8F0;font-size:14px;color:#0B1221;">
+                          <a href="${escapeHtml(mailHref)}" style="color:#F94D1E;font-weight:600;text-decoration:none;">${escapeHtml(lead.email)}</a>
+                        </td>
+                      </tr>`
+                    : ''
+                }
+                <tr>
+                  <td style="padding:11px 0;border-top:1px solid #E2E8F0;font-size:12px;font-weight:600;color:#64748B;width:130px;vertical-align:top;">
+                    Lead Source
+                  </td>
+                  <td style="padding:11px 0;border-top:1px solid #E2E8F0;font-size:13px;color:#334155;">
+                    ${escapeHtml(lead.source || 'Website')}
+                  </td>
+                </tr>
+                ${extraRowsHtml}
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Subtle Footer -->
+    <tr>
+      <td align="center" style="padding:16px 8px 0;font-size:11px;line-height:1.5;color:#64748B;">
+        ManageMax Solutions Pvt Ltd &bull; Patna, Bihar, India &bull;
+        <a href="https://managemax.in" style="color:#0B1221;text-decoration:none;font-weight:600;">managemax.in</a>
+        &bull; +91 9693149491
       </td>
     </tr>
   </table>
@@ -219,42 +395,58 @@ function buildInternalEmailHtml({ subject, fields, timestamp, visitorEmail, sour
 </html>`;
 }
 
-function buildAutoReplyHtml({ visitorName }) {
+function buildAutoReplyHtml({ lead }) {
   return `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>
-<body style="margin:0;padding:24px 12px;background-color:#F1F5F9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0B1221;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:580px;margin:0 auto;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E2E8F0;">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+</head>
+<body style="margin:0;padding:28px 12px;background-color:#F3F5F8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0B1221;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:580px;margin:0 auto;">
     <tr>
-      <td style="height:4px;background:#F94D1E;font-size:0;line-height:0;">&nbsp;</td>
-    </tr>
-    <tr>
-      <td style="background:#0B1221;padding:24px 28px;color:#FFFFFF;">
-        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#FF8A65;margin-bottom:6px;">
-          ManageMax Solutions Pvt Ltd
-        </div>
-        <h1 style="margin:0;font-size:20px;line-height:1.3;font-weight:700;color:#FFFFFF;">
-          We received your request
-        </h1>
+      <td style="padding:0 4px 14px;">
+        <span style="font-size:18px;font-weight:800;letter-spacing:-0.03em;color:#0B1221;">
+          manage<span style="color:#F94D1E;">max</span>
+        </span>
       </td>
     </tr>
     <tr>
-      <td style="padding:24px 28px;font-size:14px;line-height:1.65;color:#334155;">
-        <p style="margin:0 0 12px;">Hi ${escapeHtml(visitorName || 'there')},</p>
-        <p style="margin:0 0 12px;">
-          Thank you for contacting <strong>ManageMax Solutions Pvt Ltd</strong>. We have submitted your request to our team and will respond shortly from <a href="mailto:info@managemax.in" style="color:#F94D1E;text-decoration:none;font-weight:600;">info@managemax.in</a>.
-        </p>
-        <p style="margin:0 0 18px;">
-          For urgent requirements, call or WhatsApp us at <strong>+91 9693149491</strong>.
-        </p>
-        <a href="https://managemax.in" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#F94D1E;color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none;">
-          Visit managemax.in
-        </a>
+      <td style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+          <tr>
+            <td style="height:4px;background:linear-gradient(90deg,#0B1221 0%,#F94D1E 100%);font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;font-weight:700;color:#0B1221;">
+                We received your request, ${escapeHtml(lead.name || 'there')}
+              </h1>
+              <p style="margin:0 0 14px;font-size:14px;line-height:1.65;color:#334155;">
+                Thank you for contacting <strong>ManageMax Solutions Pvt Ltd</strong>. Our solutions team at Patna HQ has received your note and will reach out to you shortly from <a href="mailto:info@managemax.in" style="color:#F94D1E;font-weight:600;text-decoration:none;">info@managemax.in</a>.
+              </p>
+              ${
+                lead.goal
+                  ? `<div style="margin:18px 0;padding:12px 16px;background:#F8FAFC;border-left:3px solid #F94D1E;border-radius:0 8px 8px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;margin-bottom:4px;">Your Requirement</strong>
+                      ${escapeHtml(lead.goal)}
+                    </div>`
+                  : ''
+              }
+              <p style="margin:0 0 20px;font-size:13px;line-height:1.6;color:#475569;">
+                Need immediate assistance? Call or WhatsApp us on <strong>+91 9693149491</strong>.
+              </p>
+              <a href="https://managemax.in" style="display:inline-block;padding:11px 22px;border-radius:999px;background:#0B1221;color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none;">
+                Visit managemax.in
+              </a>
+            </td>
+          </tr>
+        </table>
       </td>
     </tr>
     <tr>
-      <td style="padding:16px 28px;background:#F8FAFC;border-top:1px solid #E2E8F0;font-size:11px;color:#64748B;">
-        This is an automated confirmation from ManageMax Solutions Pvt Ltd. Replies go to info@managemax.in.
+      <td align="center" style="padding:16px 8px 0;font-size:11px;color:#64748B;">
+        ManageMax Solutions Pvt Ltd &bull; Patna, Bihar, India &bull; Replies go to info@managemax.in
       </td>
     </tr>
   </table>
@@ -263,7 +455,7 @@ function buildAutoReplyHtml({ visitorName }) {
 }
 
 async function saveLeadToPostgres({ subject, lead, fields }) {
-  const pool = getPgPool();
+  const pool = await getPgPool();
   if (!pool) return { configured: false, saved: false };
 
   try {
@@ -309,6 +501,8 @@ async function saveLeadToPostgres({ subject, lead, fields }) {
     return { configured: true, saved: true };
   } catch (err) {
     console.error('PostgreSQL insert error:', err);
+    pgPool = null;
+    pool.end().catch(() => {});
     return { configured: true, saved: false };
   }
 }
@@ -414,10 +608,9 @@ export const handler = async (event) => {
       text: textSummary,
       html: buildInternalEmailHtml({
         subject,
-        fields,
+        lead,
         timestamp,
-        visitorEmail,
-        source: lead.source,
+        fields,
       }),
     });
 
@@ -427,8 +620,8 @@ export const handler = async (event) => {
         to: visitorEmail,
         replyTo: mailTo,
         subject: 'We received your request — ManageMax Solutions Pvt Ltd',
-        text: `Hi ${lead.name || 'there'},\n\nThank you for contacting ManageMax Solutions Pvt Ltd. We have submitted your request to our team and will reply shortly from ${mailTo}.\n\nManageMax Solutions Pvt Ltd\nPatna, Bihar, India | +91 9693149491\nhttps://managemax.in`,
-        html: buildAutoReplyHtml({ visitorName: lead.name }),
+        text: `Hi ${lead.name || 'there'},\n\nThank you for contacting ManageMax Solutions Pvt Ltd. We have received your request and will reply shortly from ${mailTo}.\n\nManageMax Solutions Pvt Ltd\nPatna, Bihar, India | +91 9693149491\nhttps://managemax.in`,
+        html: buildAutoReplyHtml({ lead }),
       });
     }
     return true;

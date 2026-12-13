@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { statSync } from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { defineConfig, loadEnv, Plugin } from 'vite';
@@ -20,9 +21,9 @@ function localNetlifyMailMiddleware(mode: string): Plugin {
         }
         const body = Buffer.concat(chunks).toString('utf8');
         try {
-          const fnUrl = pathToFileURL(
-            path.resolve(process.cwd(), 'netlify/functions/send-mail.mjs')
-          ).href;
+          const fnPath = path.resolve(process.cwd(), 'netlify/functions/send-mail.mjs');
+          const mtime = statSync(fnPath).mtimeMs;
+          const fnUrl = `${pathToFileURL(fnPath).href}?v=${mtime}`;
           const mod = (await import(fnUrl)) as {
             handler: (event: Record<string, unknown>) => Promise<{
               statusCode?: number;

@@ -25,7 +25,8 @@ const QUICK_GOALS = [
 export const ContactSection: React.FC<ContactSectionProps> = () => {
   const [step, setStep] = useState<1 | 2>(1);
   const [name, setName] = useState<string>('');
-  const [contact, setContact] = useState<string>('');
+  const [phone, setPhone] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
   const [goal, setGoal] = useState<string>('');
   const [stepError, setStepError] = useState<string>('');
   const [submitting, setSubmitting] = useState<boolean>(false);
@@ -40,8 +41,12 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
       setStepError('Please enter your name.');
       return;
     }
-    if (!contact.trim()) {
-      setStepError('Please enter your email or phone number.');
+    if (!phone.trim() && !email.trim()) {
+      setStepError('Please enter your phone number or email address.');
+      return;
+    }
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
+      setStepError('Please enter a valid email address.');
       return;
     }
     setStepError('');
@@ -56,12 +61,15 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
     }
     setStepError('');
     setSubmitting(true);
-    const ok = await submitToInbox(`New Client Inquiry from Website: ${name.trim()}`, {
+    const payload: Record<string, string> = {
       Name: name.trim(),
-      'Email / Phone': contact.trim(),
-      Goal: goal.trim(),
-      Source: 'Website (managemax.in/contact)',
-    });
+    };
+    if (phone.trim()) payload.Phone = phone.trim();
+    if (email.trim()) payload.Email = email.trim();
+    payload.Goal = goal.trim();
+    payload.Source = 'Website (managemax.in/contact)';
+
+    const ok = await submitToInbox(`New Client Inquiry: ${name.trim()}`, payload);
     setEmailDelivered(ok);
     setSubmitting(false);
     setSubmitted(true);
@@ -72,14 +80,17 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
     setEmailDelivered(false);
     setStep(1);
     setName('');
-    setContact('');
+    setPhone('');
+    setEmail('');
     setGoal('');
     setStepError('');
   };
 
+  const contactDisplay = [phone.trim(), email.trim()].filter(Boolean).join(' · ');
+
   const summaryMessage = encodeURIComponent(
-    `Hello ManageMax Team,\n\nName: ${name || '-'}\nPhone / Email: ${
-      contact || '-'
+    `Hello ManageMax Team,\n\nName: ${name || '-'}\nPhone: ${phone || '-'}\nEmail: ${
+      email || '-'
     }\nGoal: ${goal || '-'}`
   );
 
@@ -110,7 +121,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
             </span>
           </h1>
           <p className="text-slate-600 text-xs sm:text-sm max-w-md mx-auto">
-            Share your name, email or phone, and 1–2 lines about your goal — our team will contact you as soon as possible.
+            Share your name, phone number, email, and 1–2 lines about your goal — our team will contact you right away.
           </p>
         </header>
 
@@ -150,9 +161,9 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                     {emailDelivered
-                      ? `Thank you — your name, contact details, and goal are with our team. We will contact you on `
+                      ? `Thank you — your details and goal are with our team. We will reach out on `
                       : `Automatic mail delivery hit a temporary snag. Tap WhatsApp or Email below to send it directly, and our team will reply on `}
-                    <strong className="font-medium text-[#0B1221]">{contact}</strong> as soon as possible.
+                    <strong className="font-medium text-[#0B1221]">{contactDisplay}</strong> as soon as possible.
                   </p>
                 </div>
 
@@ -202,17 +213,32 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                     />
                   </div>
 
-                  <div>
-                    <label className="text-xs font-medium text-[#0B1221] block mb-1.5">
-                      Email or Phone Number *
-                    </label>
-                    <input
-                      type="text"
-                      value={contact}
-                      onChange={(e) => setContact(e.target.value)}
-                      placeholder="e.g. +91 98765 43210 or name@company.com"
-                      className="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#F94D1E] rounded-2xl px-4 py-3 text-sm text-[#0B1221] focus:outline-none transition-colors"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-xs font-medium text-[#0B1221] block mb-1.5">
+                        Phone Number *
+                      </label>
+                      <input
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="e.g. +91 98765 43210"
+                        className="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#F94D1E] rounded-2xl px-4 py-3 text-sm text-[#0B1221] focus:outline-none transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-medium text-[#0B1221] block mb-1.5">
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="e.g. name@company.com"
+                        className="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#F94D1E] rounded-2xl px-4 py-3 text-sm text-[#0B1221] focus:outline-none transition-colors"
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -235,7 +261,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="space-y-1">
                   <span className="inline-block text-[11px] font-medium text-[#0B1221] bg-[#F8FAFC] border border-slate-200 px-3 py-0.5 rounded-full">
-                    {name} · {contact}
+                    {name} · {contactDisplay}
                   </span>
                   <h2 className="text-xl sm:text-2xl font-medium text-[#0B1221] tracking-tight pt-1">
                     What would you like us to help with?
