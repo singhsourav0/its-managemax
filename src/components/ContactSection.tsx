@@ -213,30 +213,30 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-xs font-medium text-[#0B1221] block mb-1.5">
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+                    <div className="min-w-0">
+                      <label className="text-[11px] sm:text-xs font-medium text-[#0B1221] block mb-1.5">
                         Phone Number *
                       </label>
                       <input
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="e.g. +91 98765 43210"
-                        className="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#F94D1E] rounded-2xl px-4 py-3 text-sm text-[#0B1221] focus:outline-none transition-colors"
+                        placeholder="+91 98765 43210"
+                        className="w-full min-w-0 bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#F94D1E] rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-[#0B1221] focus:outline-none transition-colors"
                       />
                     </div>
 
-                    <div>
-                      <label className="text-xs font-medium text-[#0B1221] block mb-1.5">
+                    <div className="min-w-0">
+                      <label className="text-[11px] sm:text-xs font-medium text-[#0B1221] block mb-1.5">
                         Email Address
                       </label>
                       <input
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="e.g. name@company.com"
-                        className="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#F94D1E] rounded-2xl px-4 py-3 text-sm text-[#0B1221] focus:outline-none transition-colors"
+                        placeholder="name@company.com"
+                        className="w-full min-w-0 bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#F94D1E] rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-[#0B1221] focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
